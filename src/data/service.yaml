@@ -92,7 +92,13 @@ memberships:
   - role: "Founding Member, Brain-Computer Interface (BCI) Society"
     detail: "December 2015 – Present."
 
-reviewer_summary: "Reviewer for more than 40 international journals since 2008, including IEEE TPAMI, IEEE TIP, IEEE TNNLS, and Pattern Recognition."
+# 48 international journals are on record (2008–2024); 2025–2026 reviews are not yet compiled,
+# so the summary states a lower bound. Raise it once those years are added.
+reviewer_summary: "Reviewer for more than 45 international journals since 2008, including IEEE TPAMI, IEEE TIP, IEEE TNNLS, and Pattern Recognition."
+reviewer_records: "2008–2024"
+reviewer_records_through: "2024"
+reviewer_note: "Records for 2025–2026 are being compiled."
+reviewer_note_zh: "2025–2026 年審稿記錄整理中。"
 reviewer_highlights:
   - "IEEE TPAMI"
   - "IEEE TIP"
