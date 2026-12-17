@@ -44,7 +44,7 @@ pillars:
       - "Information Sciences"
       - "Pattern Recognition"
     highlights:
-      - "World's first visible-light eye center localization framework operating without requiring iris-pupil separation (IEEE TIP, 2021)."
+      - "Visible-light eye center localization under large head rotations, without requiring iris-pupil separation (IEEE TIP, 2021)."
       - "Ratio-and-scale-aware detection framework adaptable across YOLO architectures for small and partially occluded pedestrians (IEEE TIP, 2021)."
       - "Joint blind super-resolution and cross-attribute affective perception for driver emotion recognition in intelligent transportation scenarios (IEEE THMS, 2026; IEEE T-ITS, 2025)."
 
