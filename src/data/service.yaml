@@ -169,7 +169,7 @@ courses:
     level: "Module Course"
     level_zh: "模組課"
   - title_zh: "醫療機器學習與應用"
-    title: "Machine Learning for Medicine and Applications"
+    title: "Medical Machine Learning and Applications"
     term: "Spring"
     term_zh: "下學期"
     level: "M.S. Program"
