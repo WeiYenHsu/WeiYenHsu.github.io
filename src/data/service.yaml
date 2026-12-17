@@ -92,6 +92,18 @@ memberships:
   - role: "Founding Member, Brain-Computer Interface (BCI) Society"
     detail: "December 2015 – Present."
 
+reviewer_summary: "Reviewer for more than 40 international journals since 2008, including IEEE TPAMI, IEEE TIP, IEEE TNNLS, and Pattern Recognition."
+reviewer_highlights:
+  - "IEEE TPAMI"
+  - "IEEE TIP"
+  - "IEEE TNNLS"
+  - "IEEE TNSRE (2008–2023)"
+  - "IEEE T-ITS"
+  - "Pattern Recognition"
+  - "Information Fusion"
+  - "Information Sciences"
+  - "Neural Networks"
+
 reviewers:
   - "ACM Transactions on Multimedia Computing, Communications and Applications (2023–2024)"
   - "Applied Soft Computing (2011–2024)"
