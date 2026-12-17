@@ -1,0 +1,99 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LucideIcon from '../components/LucideIcon.astro';
+import { loadGrants, loadService, loadSiteData } from '../lib/data';
+
+const site = loadSiteData();
+const service = loadService();
+const grants = loadGrants();
+---
+
+<BaseLayout
+  title={`Honors & Grants | ${site.lab_name} (${site.lab_short})`}
+  description="Honors and awards, and funded research grants from NSTC/MOST (國科會／科技部) led or co-led by Prof. Wei-Yen Hsu."
+  activePath="/honors"
+>
+  <section class="py-12 sm:py-16 border-b" style="border-color: var(--color-border);">
+    <div class="container-page space-y-4">
+      <p class="text-xs font-bold uppercase tracking-wider" style="color: var(--color-accent);">
+        Recognition &amp; Research Funding
+      </p>
+      <h1>Honors &amp; Grants</h1>
+      <div class="section-rule" />
+      <p class="measure-prose text-base" style="color: var(--color-text);">
+        Awards and recognitions, and research projects funded by NSTC/MOST (國科會／科技部). Editorial and peer-review work is on the <a href="/service">Service</a> page.
+      </p>
+    </div>
+  </section>
+
+  <!-- Honors & Awards -->
+  <section class="py-14">
+    <div class="container-page space-y-6">
+      <div class="flex items-center gap-2">
+        <LucideIcon name="award" size={22} />
+        <h2>Honors &amp; Awards</h2>
+      </div>
+      <div class="section-rule" />
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+        {service.honors.map((h) => (
+          <article class="academic-card">
+            <span class="badge-status badge-warning mb-2">{h.year}</span>
+            <h3 class="text-base font-bold mb-1">{h.title}</h3>
+            <p class="text-sm" style="color: var(--color-text-muted);">
+              {h.detail}
+            </p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Research Grants -->
+  <section class="py-14 border-t" style="border-color: var(--color-border);">
+    <div class="container-page space-y-6">
+      <div class="flex items-center gap-2">
+        <LucideIcon name="file-text" size={22} />
+        <h2>Funded Research Grants ({grants.length})</h2>
+      </div>
+      <div class="section-rule" />
+
+      <div class="space-y-3 pt-2">
+        {grants.map((grant) => (
+          <article class="academic-card">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span
+                  class="text-xs font-bold px-2.5 py-0.5 rounded-full"
+                  style="background-color: var(--color-primary); color: var(--color-on-primary);"
+                >
+                  {grant.role}
+                </span>
+                {grant.active && (
+                  <span class="badge-status badge-success">Active</span>
+                )}
+                <span class="text-xs font-mono-code font-semibold" style="color: var(--color-text-muted);">
+                  {grant.grant_id}
+                </span>
+              </div>
+              <span class="text-xs font-mono-code font-bold" style="color: var(--color-accent);">
+                {grant.period}
+              </span>
+            </div>
+
+            <h3 class="text-base font-bold mb-1">{grant.title}</h3>
+            {grant.title_zh && (
+              <p class="text-sm mb-1" style="color: var(--color-text-muted);">
+                {grant.title_zh}
+              </p>
+            )}
+            <p class="text-xs font-semibold" style="color: var(--color-text-muted);">
+              {grant.agency}
+            </p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+</BaseLayout>
