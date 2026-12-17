@@ -1,0 +1,304 @@
+---
+import '../styles/global.css';
+import LucideIcon from '../components/LucideIcon.astro';
+import { loadSiteData } from '../lib/data';
+
+interface Props {
+  title?: string;
+  description?: string;
+  activePath?: string;
+}
+
+const site = loadSiteData();
+const {
+  title = site.site_title,
+  description = site.description,
+  activePath = '/',
+} = Astro.props;
+
+const navLinks = [
+  { href: '/', label: 'Home' },
+  { href: '/research', label: 'Research' },
+  { href: '/publications', label: 'Publications' },
+  { href: '/people', label: 'People' },
+  { href: '/service', label: 'Service' },
+];
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+
+    <!-- Prevent theme flash on reload -->
+    <script is:inline>
+      (function () {
+        try {
+          var saved = localStorage.getItem('vill-theme');
+          if (saved === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+          } else {
+            document.documentElement.removeAttribute('data-theme');
+          }
+        } catch (e) {}
+      })();
+    </script>
+
+    <!-- Google Fonts: Inter, Noto Sans TC, JetBrains Mono (DESIGN.md) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;900&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+TC:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="min-h-screen flex flex-col">
+    <a
+      href="#main-content"
+      class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 btn-pill btn-pill-primary"
+    >
+      Skip to content
+    </a>
+
+    <header class="site-header" id="siteHeader">
+      <div class="container-page py-3 flex items-center justify-between gap-2 sm:gap-4">
+        <a
+          href="/"
+          class="flex items-center gap-2.5 sm:gap-3 no-underline hover:opacity-90 min-w-0 flex-1 lg:flex-initial lg:shrink-0"
+          aria-label="Vision and Intelligent Learning Lab Home"
+        >
+          <span
+            class="inline-flex items-center justify-center w-9 h-9 sm:w-10 sm:h-10 rounded-lg font-black text-xs sm:text-sm tracking-tight shrink-0"
+            style="background-color: var(--color-primary); color: var(--color-on-primary); border: 1.5px solid var(--color-accent);"
+          >
+            {site.lab_short}
+          </span>
+          <span class="flex flex-col leading-tight min-w-0">
+            <span class="font-black text-sm sm:text-base tracking-tight truncate" style="color: var(--color-heading);">
+              {site.lab_name}
+            </span>
+            <span class="text-xs font-medium truncate" style="color: var(--color-text-muted);">
+              {site.lab_name_zh} · {site.pi.name} ({site.pi.name_zh})
+            </span>
+          </span>
+        </a>
+
+        <nav class="hidden lg:flex items-center gap-6" aria-label="Main navigation">
+          {navLinks.map((item) => {
+            const isActive =
+              item.href === '/'
+                ? activePath === '/'
+                : activePath.startsWith(item.href);
+            return (
+              <a
+                href={item.href}
+                class="text-sm font-semibold no-underline py-1.5 border-b-2 transition-colors"
+                style={
+                  isActive
+                    ? 'color: var(--color-heading); border-color: var(--color-accent);'
+                    : 'color: var(--color-text-muted); border-color: transparent;'
+                }
+              >
+                {item.label}
+              </a>
+            );
+          })}
+        </nav>
+
+        <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+          <button
+            type="button"
+            id="themeToggle"
+            class="inline-flex items-center justify-center w-11 h-11 rounded-full border cursor-pointer transition-colors"
+            style="border-color: var(--color-border); background-color: var(--color-surface); color: var(--color-heading);"
+            aria-label="Toggle dark mode"
+            title="Toggle light/dark theme"
+          >
+            <span class="theme-icon-dark hidden">
+              <LucideIcon name="sun" size={18} />
+            </span>
+            <span class="theme-icon-light">
+              <LucideIcon name="moon" size={18} />
+            </span>
+          </button>
+
+          <a
+            href="/join"
+            class="hidden sm:inline-flex btn-pill btn-pill-accent text-sm py-2 px-4"
+          >
+            Join Us / 招生
+          </a>
+
+          <button
+            type="button"
+            id="mobileMenuBtn"
+            class="lg:hidden inline-flex items-center justify-center w-11 h-11 rounded-full border cursor-pointer"
+            style="border-color: var(--color-border); background-color: var(--color-surface); color: var(--color-heading);"
+            aria-label="Open menu"
+            aria-expanded="false"
+            aria-controls="mobileDrawer"
+          >
+            <span id="mobileMenuOpenIcon"><LucideIcon name="menu" size={20} /></span>
+            <span id="mobileMenuCloseIcon" class="hidden"><LucideIcon name="x" size={20} /></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile navigation drawer -->
+      <div
+        id="mobileDrawer"
+        class="hidden lg:hidden border-t"
+        style="border-color: var(--color-border); background-color: var(--color-bg);"
+      >
+        <nav class="container-page py-4 flex flex-col gap-2" aria-label="Mobile navigation">
+          {navLinks.map((item) => {
+            const isActive =
+              item.href === '/'
+                ? activePath === '/'
+                : activePath.startsWith(item.href);
+            return (
+              <a
+                href={item.href}
+                class="px-3 py-2.5 rounded-lg text-base font-semibold no-underline"
+                style={
+                  isActive
+                    ? 'background-color: var(--color-surface); color: var(--color-heading); border-left: 3px solid var(--color-accent);'
+                    : 'color: var(--color-text);'
+                }
+              >
+                {item.label}
+              </a>
+            );
+          })}
+          <a href="/join" class="btn-pill btn-pill-accent mt-2 text-center">
+            Join Us / 招生指南
+          </a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content" class="flex-1">
+      <slot />
+    </main>
+
+    <footer
+      class="mt-16 border-t"
+      style="background-color: var(--color-surface); border-color: var(--color-border);"
+    >
+      <div class="container-page py-10 grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div>
+          <p class="font-bold text-base mb-1" style="color: var(--color-heading);">
+            {site.lab_name} ({site.lab_short})
+          </p>
+          <p class="text-sm mb-2" style="color: var(--color-text-muted);">
+            {site.lab_name_zh}
+          </p>
+          <p class="text-sm" style="color: var(--color-text-muted);">
+            {site.pi.department} ({site.pi.department_zh}),<br />
+            {site.pi.university} ({site.pi.university_zh})
+          </p>
+        </div>
+
+        <div class="space-y-2 text-sm">
+          <p class="font-bold" style="color: var(--color-heading);">Contact</p>
+          <p class="flex items-center gap-2">
+            <LucideIcon name="mail" size={16} />
+            <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
+          </p>
+          <p class="flex items-center gap-2" style="color: var(--color-text-muted);">
+            <LucideIcon name="phone" size={16} />
+            <span>{site.contact.phone}</span>
+          </p>
+          <p class="flex items-start gap-2" style="color: var(--color-text-muted);">
+            <LucideIcon name="map-pin" size={16} class="mt-1" />
+            <span>
+              {site.contact.office}<br />
+              {site.contact.address}
+            </span>
+          </p>
+        </div>
+
+        <div class="space-y-2 text-sm">
+          <p class="font-bold" style="color: var(--color-heading);">Academic Profiles</p>
+          <ul class="space-y-1.5">
+            {site.links.map((link) => (
+              <li>
+                <a
+                  href={link.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="inline-flex items-center gap-1.5"
+                >
+                  <span>{link.label}</span>
+                  <LucideIcon name="external-link" size={14} />
+                </a>
+              </li>
+            ))}
+          </ul>
+          <p class="pt-2 text-xs" style="color: var(--color-text-muted);">
+            Last updated: {site.last_updated}
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script is:inline>
+      (function () {
+        var header = document.getElementById('siteHeader');
+        if (header) {
+          var onScroll = function () {
+            header.classList.toggle('scrolled', window.scrollY > 8);
+          };
+          window.addEventListener('scroll', onScroll, { passive: true });
+          onScroll();
+        }
+
+        function syncThemeIcons() {
+          var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+          document.querySelectorAll('.theme-icon-dark').forEach(function (el) {
+            el.classList.toggle('hidden', !isDark);
+          });
+          document.querySelectorAll('.theme-icon-light').forEach(function (el) {
+            el.classList.toggle('hidden', isDark);
+          });
+        }
+        syncThemeIcons();
+
+        var themeBtn = document.getElementById('themeToggle');
+        if (themeBtn) {
+          themeBtn.addEventListener('click', function () {
+            var currentlyDark = document.documentElement.getAttribute('data-theme') === 'dark';
+            if (currentlyDark) {
+              document.documentElement.removeAttribute('data-theme');
+              try { localStorage.setItem('vill-theme', 'light'); } catch (e) {}
+            } else {
+              document.documentElement.setAttribute('data-theme', 'dark');
+              try { localStorage.setItem('vill-theme', 'dark'); } catch (e) {}
+            }
+            syncThemeIcons();
+          });
+        }
+
+        var menuBtn = document.getElementById('mobileMenuBtn');
+        var drawer = document.getElementById('mobileDrawer');
+        var openIcon = document.getElementById('mobileMenuOpenIcon');
+        var closeIcon = document.getElementById('mobileMenuCloseIcon');
+        if (menuBtn && drawer) {
+          menuBtn.addEventListener('click', function () {
+            var isOpen = !drawer.classList.contains('hidden');
+            drawer.classList.toggle('hidden', isOpen);
+            menuBtn.setAttribute('aria-expanded', String(!isOpen));
+            menuBtn.setAttribute('aria-label', isOpen ? 'Open menu' : 'Close menu');
+            if (openIcon && closeIcon) {
+              openIcon.classList.toggle('hidden', !isOpen);
+              closeIcon.classList.toggle('hidden', isOpen);
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,198 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LucideIcon from '../components/LucideIcon.astro';
+import { loadGrants, loadService, loadSiteData } from '../lib/data';
+
+const site = loadSiteData();
+const service = loadService();
+const grants = loadGrants();
+---
+
+<BaseLayout
+  title={`Honors, Grants & Service | ${site.lab_name} (${site.lab_short})`}
+  description="Honors, awards, editorial boards, society memberships, funded NSTC/MOST grants, and peer review service."
+  activePath="/service"
+>
+  <section class="py-12 sm:py-16 border-b" style="border-color: var(--color-border);">
+    <div class="container-page space-y-4">
+      <p class="text-xs font-bold uppercase tracking-wider" style="color: var(--color-accent);">
+        Recognition &amp; Academic Leadership
+      </p>
+      <h1>Honors, Grants &amp; Service</h1>
+      <div class="section-rule" />
+      <p class="measure-prose text-base" style="color: var(--color-text);">
+        Awards, editorial appointments, funded research projects from NSTC/MOST (國科會／科技部), and international peer-review service.
+      </p>
+    </div>
+  </section>
+
+  <!-- Honors & Awards -->
+  <section class="py-14">
+    <div class="container-page space-y-6">
+      <div class="flex items-center gap-2">
+        <LucideIcon name="award" size={22} />
+        <h2>Honors &amp; Awards</h2>
+      </div>
+      <div class="section-rule" />
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 pt-2">
+        {service.honors.map((h) => (
+          <article class="academic-card">
+            <span class="badge-status badge-warning mb-2">{h.year}</span>
+            <h3 class="text-base font-bold mb-1">{h.title}</h3>
+            <p class="text-sm" style="color: var(--color-text-muted);">
+              {h.detail}
+            </p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Editorial & Memberships -->
+  <section
+    class="py-14 border-y"
+    style="background-color: var(--color-surface); border-color: var(--color-border);"
+  >
+    <div class="container-page grid grid-cols-1 lg:grid-cols-12 gap-8">
+      <div class="lg:col-span-7 space-y-4">
+        <div class="flex items-center gap-2">
+          <LucideIcon name="book-open" size={20} />
+          <h2>Editorial Boards</h2>
+        </div>
+        <div class="section-rule" />
+        <div class="space-y-3 pt-2">
+          {service.editorial.map((ed) => (
+            <div class="academic-card" style="background-color: var(--color-bg);">
+              <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                <h3 class="text-base font-bold">{ed.journal}</h3>
+                <span class="text-xs font-mono-code font-semibold" style="color: var(--color-accent);">
+                  {ed.period}
+                </span>
+              </div>
+              <div class="flex flex-wrap items-center gap-2">
+                <span class="text-sm font-semibold" style="color: var(--color-text);">
+                  {ed.role}
+                </span>
+                {ed.note && <span class="badge-status badge-info">{ed.note}</span>}
+              </div>
+            </div>
+          ))}
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 space-y-4">
+        <div class="flex items-center gap-2">
+          <LucideIcon name="shield-check" size={20} />
+          <h2>Professional Societies &amp; Honors Nominations</h2>
+        </div>
+        <div class="section-rule" />
+        <div class="space-y-3 pt-2">
+          {service.memberships.map((mem) => (
+            <div class="academic-card" style="background-color: var(--color-bg);">
+              <p class="font-bold text-sm mb-1" style="color: var(--color-heading);">
+                {mem.role}
+              </p>
+              <p class="text-xs" style="color: var(--color-text-muted);">
+                {mem.detail}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Research Grants -->
+  <section class="py-14">
+    <div class="container-page space-y-6">
+      <div class="flex items-center gap-2">
+        <LucideIcon name="file-text" size={22} />
+        <h2>Funded Research Grants ({grants.length})</h2>
+      </div>
+      <div class="section-rule" />
+
+      <div class="space-y-3 pt-2">
+        {grants.map((grant) => (
+          <article class="academic-card">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <div class="flex flex-wrap items-center gap-2">
+                <span
+                  class="text-xs font-bold px-2.5 py-0.5 rounded-full"
+                  style="background-color: var(--color-primary); color: var(--color-on-primary);"
+                >
+                  {grant.role}
+                </span>
+                {grant.active && (
+                  <span class="badge-status badge-success">Active</span>
+                )}
+                <span class="text-xs font-mono-code font-semibold" style="color: var(--color-text-muted);">
+                  {grant.grant_id}
+                </span>
+              </div>
+              <span class="text-xs font-mono-code font-bold" style="color: var(--color-accent);">
+                {grant.period}
+              </span>
+            </div>
+
+            <h3 class="text-base font-bold mb-1">{grant.title}</h3>
+            {grant.title_zh && (
+              <p class="text-sm mb-1" style="color: var(--color-text-muted);">
+                {grant.title_zh}
+              </p>
+            )}
+            <p class="text-xs font-semibold" style="color: var(--color-text-muted);">
+              {grant.agency}
+            </p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Selected Peer Reviewers & Teaching -->
+  <section
+    class="py-14 border-t"
+    style="background-color: var(--color-surface); border-color: var(--color-border);"
+  >
+    <div class="container-page space-y-12">
+      <div class="space-y-4">
+        <h2>Selected Journal &amp; Award Reviewer Service</h2>
+        <div class="section-rule" />
+        <div class="academic-card pt-4" style="background-color: var(--color-bg);">
+          <ul class="grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-2 text-sm list-disc pl-5" style="color: var(--color-text);">
+            {service.reviewers.map((rev) => (
+              <li>{rev}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+
+      <div class="space-y-4">
+        <h2>Teaching &amp; Courses</h2>
+        <div class="section-rule" />
+        {service.courses.length > 0 ? (
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {service.courses.map((course) => (
+              <div class="academic-card" style="background-color: var(--color-bg);">
+                <p class="font-bold text-base" style="color: var(--color-heading);">
+                  {course.code ? `${course.code} — ` : ''}{course.title}
+                </p>
+                <p class="text-sm" style="color: var(--color-text-muted);">
+                  {[course.level, course.term].filter(Boolean).join(' · ')}
+                </p>
+              </div>
+            ))}
+          </div>
+        ) : (
+          <div class="academic-card" style="background-color: var(--color-bg);">
+            <p class="text-sm" style="color: var(--color-text);">
+              Course syllabi and schedules at the NYCU College of Artificial Intelligence are maintained through the NYCU Course Timetable system. Prospective students interested in research seminars or project advising may contact{' '}
+              <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>.
+            </p>
+          </div>
+        )}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

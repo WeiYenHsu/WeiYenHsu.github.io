@@ -1,0 +1,46 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import PublicationsExplorer from '../components/PublicationsExplorer';
+import { loadSiteData, loadBooks, loadPatents } from '../lib/data';
+import { loadPublications } from '../lib/bibtex';
+
+const site = loadSiteData();
+const publications = loadPublications();
+const books = loadBooks();
+const patents = loadPatents();
+
+const journalCount = publications.filter((p) => p.category === 'Journal').length;
+const conferenceCount = publications.filter((p) => p.category === 'Conference').length;
+---
+
+<BaseLayout
+  title={`Publications & Patents | ${site.lab_name} (${site.lab_short})`}
+  description="Journal papers, conference papers, books, book chapters, and U.S./Taiwan invention patents by Prof. Wei-Yen Hsu and VILL."
+  activePath="/publications"
+>
+  <section class="py-12 sm:py-16 border-b" style="border-color: var(--color-border);">
+    <div class="container-page space-y-4">
+      <p class="text-xs font-bold uppercase tracking-wider" style="color: var(--color-accent);">
+        Scholarly Output &amp; Intellectual Property
+      </p>
+      <h1>Publications &amp; Patents</h1>
+      <div class="section-rule" />
+      <p class="measure-prose text-base" style="color: var(--color-text);">
+        Complete index of <strong>{journalCount}</strong> SCI/SSCI journal articles,{' '}
+        <strong>{conferenceCount}</strong> conference papers, <strong>{books.length}</strong> books and book chapters, and{' '}
+        <strong>{patents.length}</strong> U.S. &amp; Taiwan invention patents. Filter by venue type, year, research pillar, or copy clean BibTeX citations.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-12">
+    <div class="container-page">
+      <PublicationsExplorer
+        client:load
+        publications={publications}
+        books={books}
+        patents={patents}
+      />
+    </div>
+  </section>
+</BaseLayout>

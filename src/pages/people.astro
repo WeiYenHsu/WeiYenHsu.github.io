@@ -1,0 +1,260 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LucideIcon from '../components/LucideIcon.astro';
+import { loadPeople, loadSiteData } from '../lib/data';
+
+const site = loadSiteData();
+const people = loadPeople();
+
+const hasCurrentMembers =
+  people.current_members.phd.length > 0 ||
+  people.current_members.ms.length > 0 ||
+  people.current_members.undergrad.length > 0;
+---
+
+<BaseLayout
+  title={`People | ${site.lab_name} (${site.lab_short})`}
+  description="Principal Investigator profile, career timeline, industry advisory roles, lab members, and alumni placements."
+  activePath="/people"
+>
+  <section class="py-12 sm:py-16 border-b" style="border-color: var(--color-border);">
+    <div class="container-page space-y-4">
+      <p class="text-xs font-bold uppercase tracking-wider" style="color: var(--color-accent);">
+        Team &amp; Alumni
+      </p>
+      <h1>People</h1>
+      <div class="section-rule" />
+      <p class="measure-prose text-base" style="color: var(--color-text);">
+        Meet the Principal Investigator, explore our academic and industry background, and see where lab graduates go after completing their research training.
+      </p>
+    </div>
+  </section>
+
+  <!-- Principal Investigator -->
+  <section class="py-14">
+    <div class="container-page space-y-10">
+      <div class="academic-card p-6 sm:p-8 grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
+        <div class="md:col-span-4 lg:col-span-3 flex justify-center">
+          <img
+            src={people.pi.portrait}
+            alt={`${people.pi.name} (${people.pi.name_zh})`}
+            width="1050"
+            height="1350"
+            class="w-48 sm:w-56 aspect-[7/9] object-cover object-top rounded-xl border"
+            style="border-color: var(--color-border);"
+          />
+        </div>
+
+        <div class="md:col-span-8 lg:col-span-9 space-y-3">
+          <span class="badge-status badge-warning">{people.pi.role}</span>
+          <h2>
+            {people.pi.name} ({people.pi.name_zh})
+          </h2>
+          <p class="text-sm sm:text-base" style="color: var(--color-text);">
+            {people.pi.affiliation}
+          </p>
+          <div class="flex flex-wrap gap-x-6 gap-y-2 text-sm pt-2">
+            <span class="inline-flex items-center gap-1.5">
+              <LucideIcon name="mail" size={16} />
+              <a href={`mailto:${people.pi.email}`}>{people.pi.email}</a>
+            </span>
+            <span class="inline-flex items-center gap-1.5" style="color: var(--color-text-muted);">
+              <LucideIcon name="phone" size={16} />
+              <span>{people.pi.phone}</span>
+            </span>
+            <span class="inline-flex items-center gap-1.5" style="color: var(--color-text-muted);">
+              <LucideIcon name="map-pin" size={16} />
+              <span>{people.pi.office}</span>
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Education & Career Timeline -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div class="lg:col-span-5 space-y-4">
+          <div class="flex items-center gap-2">
+            <LucideIcon name="graduation-cap" size={20} />
+            <h3>Education</h3>
+          </div>
+          <div class="space-y-3">
+            {people.pi.education.map((edu) => (
+              <div class="academic-card">
+                <p class="text-xs font-bold mb-1" style="color: var(--color-accent);">
+                  {edu.period}
+                </p>
+                <p class="font-bold text-sm" style="color: var(--color-heading);">
+                  {edu.degree}
+                </p>
+                <p class="text-sm" style="color: var(--color-text-muted);">
+                  {edu.institution}
+                </p>
+              </div>
+            ))}
+          </div>
+        </div>
+
+        <div class="lg:col-span-7 space-y-4">
+          <div class="flex items-center gap-2">
+            <LucideIcon name="cpu" size={20} />
+            <h3>Academic &amp; Industry Career</h3>
+          </div>
+          <div class="academic-card divide-y" style="border-color: var(--color-border);">
+            {people.pi.career.map((item) => (
+              <div
+                class="py-3 first:pt-0 last:pb-0 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1 sm:gap-4"
+                style="border-color: var(--color-border);"
+              >
+                <div>
+                  <p class="font-bold text-sm" style="color: var(--color-heading);">
+                    {item.role}
+                  </p>
+                  <p class="text-sm" style="color: var(--color-text-muted);">
+                    {item.institution}
+                  </p>
+                </div>
+                <span class="text-xs font-mono-code font-semibold shrink-0" style="color: var(--color-accent);">
+                  {item.period}
+                </span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <!-- External Advisory & Teaching Roles -->
+      <div class="space-y-4">
+        <h3>Industry Consulting, Advisory &amp; Teaching Roles</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+          {people.pi.external_roles.map((ext) => (
+            <div class="academic-card">
+              <p class="text-xs font-bold mb-1" style="color: var(--color-accent);">
+                {ext.period}
+              </p>
+              <p class="font-bold text-sm mb-1" style="color: var(--color-heading);">
+                {ext.role}
+              </p>
+              <p class="text-sm" style="color: var(--color-text-muted);">
+                {ext.organization}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Current Lab Members -->
+  <section
+    class="py-14 border-y"
+    style="background-color: var(--color-surface); border-color: var(--color-border);"
+  >
+    <div class="container-page space-y-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div class="space-y-2">
+          <h2>Current Lab Members</h2>
+          <div class="section-rule" />
+        </div>
+        <a href="/join" class="btn-pill btn-pill-accent text-sm">
+          Join VILL / 加入實驗室
+        </a>
+      </div>
+
+      {hasCurrentMembers ? (
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          {[
+            { label: 'Ph.D. Students', list: people.current_members.phd },
+            { label: 'M.S. Students', list: people.current_members.ms },
+            { label: 'Undergraduate Researchers', list: people.current_members.undergrad },
+          ]
+            .filter((group) => group.list.length > 0)
+            .map((group) => (
+              <div class="academic-card space-y-3" style="background-color: var(--color-bg);">
+                <h3>{group.label}</h3>
+                <ul class="space-y-2 text-sm">
+                  {group.list.map((m) => (
+                    <li>
+                      <span class="font-bold" style="color: var(--color-heading);">{m.name}</span>
+                      {m.year && <span class="text-xs ml-1" style="color: var(--color-text-muted);">({m.year})</span>}
+                      {m.topic && <p class="text-xs" style="color: var(--color-text-muted);">{m.topic}</p>}
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+        </div>
+      ) : (
+        <div class="academic-card" style="background-color: var(--color-bg);">
+          <p class="text-sm sm:text-base measure-prose" style="color: var(--color-text);">
+            The Vision and Intelligent Learning Lab relocated to NYCU College of Artificial Intelligence in August 2025. We are actively welcoming incoming Ph.D., M.S., and undergraduate researchers—please see our{' '}
+            <a href="/join">Join Us / 招生說明</a> page for open research topics and how to apply.
+          </p>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <!-- Alumni & Talent Cultivation -->
+  <section class="py-14">
+    <div class="container-page space-y-8">
+      <div class="space-y-2">
+        <h2>Alumni Outcomes &amp; Talent Cultivation</h2>
+        <div class="section-rule" />
+        <p class="measure-prose text-base pt-1" style="color: var(--color-text);">
+          {people.alumni_summary}
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-2">
+        {people.alumni_employers.map((emp) => (
+          <span
+            class="text-xs font-bold px-3.5 py-1.5 rounded-full border"
+            style="background-color: var(--color-surface); border-color: var(--color-border); color: var(--color-heading);"
+          >
+            {emp}
+          </span>
+        ))}
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        {people.alumni_highlights.map((alum) => (
+          <article class="academic-card space-y-2">
+            <div class="flex items-center justify-between gap-2">
+              <h3 class="text-base font-bold">{alum.name}</h3>
+              <span class="badge-status badge-info">{alum.degree}</span>
+            </div>
+            <p class="text-sm" style="color: var(--color-text-muted);">
+              {alum.publication}
+            </p>
+            <p class="text-sm font-bold pt-1" style="color: var(--color-accent);">
+              Placement: {alum.placement}
+            </p>
+          </article>
+        ))}
+      </div>
+
+      <!-- Student Competition Advising -->
+      <div class="space-y-4 pt-4">
+        <h3>Student Competition Advising</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {people.student_competitions.map((comp) => (
+            <div class="academic-card">
+              <div class="flex items-center justify-between gap-2 mb-1">
+                <span class="badge-status badge-warning">{comp.year}</span>
+                <span class="text-xs font-semibold" style="color: var(--color-text-muted);">
+                  {comp.role}
+                </span>
+              </div>
+              <p class="font-bold text-sm mb-1" style="color: var(--color-heading);">
+                {comp.award}
+              </p>
+              <p class="text-xs" style="color: var(--color-text-muted);">
+                {comp.organizer}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

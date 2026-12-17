@@ -1,0 +1,164 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LucideIcon from '../components/LucideIcon.astro';
+import { loadResearchData, loadSiteData } from '../lib/data';
+import { loadPublications } from '../lib/bibtex';
+
+const site = loadSiteData();
+const research = loadResearchData();
+const pubs = loadPublications();
+
+const pillarIcons = ['layers', 'eye', 'brain'] as const;
+
+function countByTopic(topicId: string): number {
+  return pubs.filter((p) => p.topics.includes(topicId)).length;
+}
+---
+
+<BaseLayout
+  title={`Research | ${site.lab_name} (${site.lab_short})`}
+  description="Research pillars in image restoration, visual detection & affective computing, and brain-computer interfaces & biomedical AI."
+  activePath="/research"
+>
+  <section class="py-12 sm:py-16 border-b" style="border-color: var(--color-border);">
+    <div class="container-page space-y-4">
+      <p class="text-xs font-bold uppercase tracking-wider" style="color: var(--color-accent);">
+        {site.lab_name} ({site.lab_name_zh})
+      </p>
+      <h1>Research Directions</h1>
+      <div class="section-rule" />
+      <p class="measure-prose text-base sm:text-lg" style="color: var(--color-text);">
+        Our research integrates mathematical signal representations—such as wavelet decomposition and multi-scale structural priors—with deep neural architectures to solve challenging vision and biomedical problems under real-world degradation.
+      </p>
+    </div>
+  </section>
+
+  <!-- Detailed Pillars -->
+  <section class="py-14">
+    <div class="container-page space-y-8">
+      {research.pillars.map((pillar, idx) => {
+        const paperCount = countByTopic(pillar.id);
+        return (
+          <article class="academic-card p-6 sm:p-8 space-y-5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b pb-4" style="border-color: var(--color-border);">
+              <div class="flex items-start gap-3">
+                <div
+                  class="inline-flex items-center justify-center w-11 h-11 rounded-lg shrink-0"
+                  style="background-color: var(--color-bg); color: var(--color-accent); border: 1px solid var(--color-border);"
+                >
+                  <LucideIcon name={pillarIcons[idx % pillarIcons.length]} size={22} />
+                </div>
+                <div>
+                  <h2 class="mb-0.5">{pillar.title}</h2>
+                  <p class="text-sm font-bold" style="color: var(--color-accent);">
+                    {pillar.title_zh}
+                  </p>
+                </div>
+              </div>
+
+              <a
+                href={`/publications?topic=${pillar.id}`}
+                class="btn-pill btn-pill-outline text-sm shrink-0"
+              >
+                <span>Browse {paperCount} Papers</span>
+                <LucideIcon name="arrow-right" size={16} />
+              </a>
+            </div>
+
+            <p class="measure-prose" style="color: var(--color-text);">
+              {pillar.summary}
+            </p>
+
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6 pt-2">
+              <div class="md:col-span-7 space-y-2">
+                <h3 class="text-base font-bold">Key Contributions &amp; Themes</h3>
+                <ul class="list-disc pl-5 space-y-2 text-sm" style="color: var(--color-text);">
+                  {pillar.highlights.map((hl) => (
+                    <li>{hl}</li>
+                  ))}
+                </ul>
+              </div>
+
+              <div class="md:col-span-5 space-y-4">
+                <div>
+                  <h3 class="text-base font-bold mb-2">Technical Keywords</h3>
+                  <div class="flex flex-wrap gap-2">
+                    {pillar.keywords.map((kw) => (
+                      <span
+                        class="text-xs font-semibold px-3 py-1 rounded-full border"
+                        style="background-color: var(--color-bg); border-color: var(--color-border); color: var(--color-text);"
+                      >
+                        {kw}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div>
+                  <h3 class="text-base font-bold mb-2">Representative Venues</h3>
+                  <p class="text-sm font-semibold" style="color: var(--color-text-muted);">
+                    {pillar.representative_venues.join(' · ')}
+                  </p>
+                </div>
+              </div>
+            </div>
+          </article>
+        );
+      })}
+    </div>
+  </section>
+
+  <!-- Connected Series Story -->
+  <section
+    class="py-14 border-t"
+    style="background-color: var(--color-surface); border-color: var(--color-border);"
+  >
+    <div class="container-page space-y-8">
+      <div class="space-y-2">
+        <h2>Connected Research Progression (2021–2025)</h2>
+        <div class="section-rule" />
+        <p class="measure-prose text-sm sm:text-base pt-1" style="color: var(--color-text);">
+          {research.series_chain.intro}
+        </p>
+      </div>
+
+      <div class="space-y-4">
+        {research.series_chain.steps.map((s) => (
+          <div
+            class="academic-card flex flex-col md:flex-row md:items-center justify-between gap-4"
+            style="background-color: var(--color-bg);"
+          >
+            <div class="space-y-1.5">
+              <div class="flex flex-wrap items-center gap-2">
+                <span
+                  class="text-xs font-black px-2.5 py-0.5 rounded-full"
+                  style="background-color: var(--color-primary); color: var(--color-on-primary);"
+                >
+                  Stage {s.step}
+                </span>
+                <span class="badge-status badge-warning">
+                  {s.venue}, {s.year}
+                </span>
+                <span class="text-sm font-bold" style="color: var(--color-heading);">
+                  {s.problem}
+                </span>
+              </div>
+              <p class="text-base font-bold" style="color: var(--color-heading);">
+                {s.paper}
+              </p>
+              <p class="text-sm" style="color: var(--color-text-muted);">
+                {s.summary}
+              </p>
+            </div>
+            <a
+              href="/publications?selected=true"
+              class="btn-pill btn-pill-outline text-xs shrink-0"
+            >
+              View in Publications
+            </a>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

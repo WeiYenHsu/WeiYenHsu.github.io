@@ -1,0 +1,27 @@
+{
+  "name": "shenswy-academic-site",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "prebuild": "node scripts/run_validate.mjs",
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "validate": "node scripts/run_validate.mjs"
+  },
+  "dependencies": {
+    "@astrojs/preact": "^4.1.2",
+    "@tailwindcss/vite": "^4.1.0",
+    "astro": "^5.5.0",
+    "js-yaml": "^4.1.0",
+    "marked": "^15.0.0",
+    "preact": "^10.26.0",
+    "tailwindcss": "^4.1.0"
+  },
+  "devDependencies": {
+    "@types/js-yaml": "^4.0.9",
+    "@types/node": "^26.6.12",
+    "typescript": "^5.8.0"
+  }
+}

@@ -1,0 +1,21 @@
+# Astro & Node
+node_modules/
+dist/
+.astro/
+.env
+.env.*
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Private academic source files (NEVER commit to public repo)
+raw_inputs/
+
+# Local AI tool states & personal overrides
+.claude/settings.local.json
+.agents/local/
+.antigravity/
+*.log

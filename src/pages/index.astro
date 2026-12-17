@@ -1,0 +1,346 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import LucideIcon from '../components/LucideIcon.astro';
+import { loadSiteData, loadResearchData, loadNews } from '../lib/data';
+import { loadPublications } from '../lib/bibtex';
+
+const site = loadSiteData();
+const research = loadResearchData();
+const news = loadNews().slice(0, 6);
+const allPubs = loadPublications();
+const selectedPubs = allPubs.filter((p) => p.selected).slice(0, 6);
+
+const pillarIcons = ['layers', 'eye', 'brain'] as const;
+---
+
+<BaseLayout title={site.site_title} description={site.description} activePath="/">
+  <!-- Hero Section -->
+  <section class="py-12 sm:py-16 lg:py-20 border-b" style="border-color: var(--color-border);">
+    <div class="container-page grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+      <div class="lg:col-span-8 space-y-5">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="badge-status badge-info">
+            {site.pi.university} ({site.pi.university_zh})
+          </span>
+          <span class="badge-status badge-warning">
+            {site.pi.honorific}
+          </span>
+        </div>
+
+        <div>
+          <h1 class="mb-2">
+            {site.lab_name} ({site.lab_short})
+          </h1>
+          <p class="text-lg sm:text-xl font-bold" style="color: var(--color-accent);">
+            {site.lab_name_zh} · Prof. {site.pi.name} ({site.pi.name_zh})
+          </p>
+        </div>
+
+        <p class="text-base sm:text-lg measure-prose" style="color: var(--color-text);">
+          {site.pi.tagline}
+        </p>
+
+        <p class="text-sm measure-prose" style="color: var(--color-text-muted);">
+          {site.pi.title} ({site.pi.title_zh}), {site.pi.department} ({site.pi.department_zh}),{' '}
+          {site.pi.university}.
+        </p>
+
+        <div class="flex flex-wrap items-center gap-3 pt-2">
+          <a href="/research" class="btn-pill btn-pill-primary">
+            <span>Explore Research</span>
+            <LucideIcon name="arrow-right" size={18} />
+          </a>
+          <a href="/join" class="btn-pill btn-pill-accent">
+            <span>Prospective Students / 實驗室招生</span>
+          </a>
+          <a href="/publications" class="btn-pill btn-pill-outline">
+            <span>Publications ({allPubs.length})</span>
+          </a>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-5 pt-2 text-sm">
+          {site.links.map((link) => (
+            <a
+              href={link.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-1.5 font-semibold"
+            >
+              <span>{link.label}</span>
+              <LucideIcon name="external-link" size={14} />
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div class="lg:col-span-4 flex justify-center lg:justify-end">
+        <div
+          class="academic-card p-3 w-full max-w-[280px]"
+          style="background-color: var(--color-surface);"
+        >
+          <img
+            src={site.pi.portrait}
+            alt={`Prof. ${site.pi.name} (${site.pi.name_zh})`}
+            width="1050"
+            height="1350"
+            class="w-full aspect-[7/9] object-cover object-top rounded-lg"
+          />
+          <div class="pt-3 text-center">
+            <p class="font-bold text-base" style="color: var(--color-heading);">
+              {site.pi.name} ({site.pi.name_zh})
+            </p>
+            <p class="text-xs" style="color: var(--color-text-muted);">
+              {site.pi.title}, NYCU College of AI
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Verified Metrics Strip -->
+  <section class="py-10" style="background-color: var(--color-surface);">
+    <div class="container-page grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      {site.metrics.map((m) => (
+        <div
+          class="academic-card flex flex-col justify-between"
+          style="background-color: var(--color-bg);"
+        >
+          <p class="text-2xl sm:text-3xl font-black mb-1" style="color: var(--color-heading);">
+            {m.value}
+          </p>
+          <p class="text-sm font-bold" style="color: var(--color-accent);">
+            {m.label}
+          </p>
+          <p class="text-xs mt-1" style="color: var(--color-text-muted);">
+            {m.period}
+          </p>
+        </div>
+      ))}
+    </div>
+  </section>
+
+  <!-- About PI & Lab -->
+  <section class="py-14">
+    <div class="container-page grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <div class="lg:col-span-4 space-y-3">
+        <h2>About the Principal Investigator &amp; Lab</h2>
+        <div class="section-rule" />
+        <p class="text-sm" style="color: var(--color-text-muted);">
+          Hands-on, evidence-driven research bridging computer vision, wavelet-aware deep architectures, and biomedical AI.
+        </p>
+        <div class="pt-2">
+          <a href="/people" class="inline-flex items-center gap-1.5 text-sm font-bold">
+            <span>Career Timeline &amp; Alumni</span>
+            <LucideIcon name="arrow-right" size={16} />
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-8 space-y-4 measure-prose">
+        {site.pi.bio_paragraphs.map((para) => (
+          <p>{para}</p>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Core Research Pillars -->
+  <section
+    class="py-14 border-y"
+    style="background-color: var(--color-surface); border-color: var(--color-border);"
+  >
+    <div class="container-page space-y-8">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4">
+        <div class="space-y-2">
+          <h2>Research Pillars</h2>
+          <div class="section-rule" />
+        </div>
+        <a href="/research" class="inline-flex items-center gap-1.5 text-sm font-bold">
+          <span>Full Research Overview</span>
+          <LucideIcon name="arrow-right" size={16} />
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {research.pillars.map((pillar, idx) => (
+          <article
+            class="academic-card academic-card-interactive flex flex-col justify-between gap-4"
+            style="background-color: var(--color-bg);"
+          >
+            <div class="space-y-3">
+              <div
+                class="inline-flex items-center justify-center w-10 h-10 rounded-lg"
+                style="background-color: var(--color-surface); color: var(--color-accent); border: 1px solid var(--color-border);"
+              >
+                <LucideIcon name={pillarIcons[idx % pillarIcons.length]} size={20} />
+              </div>
+              <div>
+                <h3 class="mb-0.5">{pillar.title}</h3>
+                <p class="text-xs font-semibold" style="color: var(--color-accent);">
+                  {pillar.title_zh}
+                </p>
+              </div>
+              <p class="text-sm" style="color: var(--color-text);">
+                {pillar.summary}
+              </p>
+            </div>
+
+            <div class="pt-3 border-t flex items-center justify-between gap-2" style="border-color: var(--color-border);">
+              <span class="text-xs font-semibold" style="color: var(--color-text-muted);">
+                {pillar.representative_venues.slice(0, 3).join(' · ')}
+              </span>
+              <a
+                href={`/publications?topic=${pillar.id}`}
+                class="text-xs font-bold shrink-0 inline-flex items-center gap-1"
+              >
+                <span>Papers</span>
+                <LucideIcon name="arrow-right" size={14} />
+              </a>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Representative Connected Research Chain -->
+  <section class="py-14">
+    <div class="container-page space-y-6">
+      <div class="space-y-2">
+        <h2>Connected Line of Research (2021–2025)</h2>
+        <div class="section-rule" />
+        <p class="text-sm measure-prose pt-1" style="color: var(--color-text-muted);">
+          {research.series_chain.intro}
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+        {research.series_chain.steps.map((item) => (
+          <div class="academic-card flex flex-col justify-between gap-3">
+            <div class="space-y-2">
+              <div class="flex items-center justify-between gap-2">
+                <span
+                  class="text-xs font-black px-2 py-0.5 rounded-full"
+                  style="background-color: var(--color-primary); color: var(--color-on-primary);"
+                >
+                  Step {item.step}
+                </span>
+                <span class="text-xs font-bold" style="color: var(--color-accent);">
+                  {item.venue} {item.year}
+                </span>
+              </div>
+              <h3 class="text-sm font-bold leading-snug">{item.problem}</h3>
+              <p class="text-xs" style="color: var(--color-text-muted);">
+                {item.summary}
+              </p>
+            </div>
+            <p class="text-xs font-medium pt-2 border-t" style="border-color: var(--color-border); color: var(--color-text);">
+              {item.paper}
+            </p>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Selected Publications & Latest News -->
+  <section
+    class="py-14 border-t"
+    style="background-color: var(--color-surface); border-color: var(--color-border);"
+  >
+    <div class="container-page grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+      <!-- Selected Publications -->
+      <div class="lg:col-span-7 space-y-5">
+        <div class="flex items-end justify-between gap-4">
+          <div class="space-y-2">
+            <h2>Selected Publications</h2>
+            <div class="section-rule" />
+          </div>
+          <a href="/publications?selected=true" class="inline-flex items-center gap-1.5 text-sm font-bold">
+            <span>View All</span>
+            <LucideIcon name="arrow-right" size={16} />
+          </a>
+        </div>
+
+        <div class="space-y-3">
+          {selectedPubs.map((pub) => (
+            <article class="academic-card" style="background-color: var(--color-bg);">
+              <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                <span
+                  class="text-xs font-bold px-2.5 py-0.5 rounded-full"
+                  style="background-color: var(--color-primary); color: var(--color-on-primary);"
+                >
+                  {pub.venueShort} ({pub.year})
+                </span>
+                {pub.nstcRecommended && (
+                  <span class="badge-status badge-info">NSTC Recommended</span>
+                )}
+                {pub.nycuFeatured && (
+                  <span class="badge-status badge-success">NYCU Featured</span>
+                )}
+              </div>
+              <h3 class="text-base font-bold mb-1">{pub.title}</h3>
+              <p class="text-xs" style="color: var(--color-text-muted);">
+                {pub.authorDisplay}
+              </p>
+            </article>
+          ))}
+        </div>
+      </div>
+
+      <!-- Latest News -->
+      <div class="lg:col-span-5 space-y-5">
+        <div class="flex items-end justify-between gap-4">
+          <div class="space-y-2">
+            <h2>Recent News</h2>
+            <div class="section-rule" />
+          </div>
+          <a href="/service" class="inline-flex items-center gap-1.5 text-sm font-bold">
+            <span>Honors &amp; Service</span>
+            <LucideIcon name="arrow-right" size={16} />
+          </a>
+        </div>
+
+        <div class="academic-card divide-y" style="background-color: var(--color-bg); border-color: var(--color-border);">
+          {news.map((item) => (
+            <div class="py-3 first:pt-0 last:pb-0" style="border-color: var(--color-border);">
+              <div class="flex items-center gap-2 mb-1">
+                <span class="text-xs font-mono-code font-semibold" style="color: var(--color-text-muted);">
+                  {item.date}
+                </span>
+                <span class="badge-status badge-info">{item.category}</span>
+              </div>
+              <p class="text-sm" style="color: var(--color-text);">
+                {item.text}
+              </p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Recruiting Callout -->
+  <section class="py-14">
+    <div class="container-page">
+      <div
+        class="academic-card p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6"
+        style="background-color: var(--color-surface);"
+      >
+        <div class="space-y-2 max-w-2xl">
+          <h2>Join Vision and Intelligent Learning Lab (實驗室招生)</h2>
+          <p class="text-sm sm:text-base" style="color: var(--color-text);">
+            We welcome motivated Ph.D. students, M.S. students, and undergraduate researchers at NYCU College of Artificial Intelligence (Tainan Campus, 陽明交大台南校區). Bilingual recruiting details and application steps are available in English and Traditional Chinese.
+          </p>
+        </div>
+        <div class="flex flex-wrap gap-3 shrink-0">
+          <a href="/join" class="btn-pill btn-pill-accent">
+            <span>Join Us / 招生說明</span>
+            <LucideIcon name="arrow-right" size={18} />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

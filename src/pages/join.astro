@@ -1,0 +1,42 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import JoinBilingual from '../components/JoinBilingual';
+import { loadJoinHtml, loadSiteData } from '../lib/data';
+
+const site = loadSiteData();
+const { enHtml, zhHtml } = loadJoinHtml();
+---
+
+<BaseLayout
+  title={`Join Us / 實驗室招生 | ${site.lab_name} (${site.lab_short})`}
+  description="Recruiting guide in English and Traditional Chinese for Ph.D., M.S., and undergraduate researchers at Vision and Intelligent Learning Lab, NYCU."
+  activePath="/join"
+>
+  <section class="py-12 sm:py-16 border-b" style="border-color: var(--color-border);">
+    <div class="container-page space-y-4">
+      <p class="text-xs font-bold uppercase tracking-wider" style="color: var(--color-accent);">
+        Prospective Students · 招生資訊
+      </p>
+      <h1>Join Our Lab / 加入視覺與智慧學習實驗室</h1>
+      <div class="section-rule" />
+      <p class="measure-prose text-base" style="color: var(--color-text);">
+        Recruiting Ph.D. students, M.S. students, and undergraduate researchers at NYCU College of Artificial Intelligence (Tainan Campus). Switch freely between Traditional Chinese and English below.
+      </p>
+    </div>
+  </section>
+
+  <section class="py-12">
+    <div class="container-page">
+      <JoinBilingual
+        client:load
+        enHtml={enHtml}
+        zhHtml={zhHtml}
+        email={site.contact.email}
+        phone={site.contact.phone}
+        office={site.contact.office}
+        address={site.contact.address}
+        addressZh={site.contact.address_zh}
+      />
+    </div>
+  </section>
+</BaseLayout>
