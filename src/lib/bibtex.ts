@@ -23,6 +23,8 @@ export interface PublicationEntry {
   note?: string;
   nstcRecommended: boolean;
   nycuFeatured: boolean;
+  /** Invited journal paper, listed but not counted as SCI/SSCI (bib `note` contains "Invited"). */
+  invited: boolean;
   bibtex: string;
 }
 
@@ -224,6 +226,7 @@ export function loadPublications(): PublicationEntry[] {
       note,
       nstcRecommended: Boolean(note && note.includes('NSTC Recommended')),
       nycuFeatured: Boolean(note && note.includes('NYCU')),
+      invited: Boolean(note && /invited/i.test(note)),
       bibtex: buildCanonicalBibtex(normalizedType, key, fields),
     });
   }

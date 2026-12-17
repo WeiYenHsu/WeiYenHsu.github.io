@@ -468,6 +468,14 @@ export default function PublicationsExplorer({ publications, books, patents }: P
                 {pub.nycuFeatured && (
                   <span class="badge-status badge-success">NYCU Featured Paper</span>
                 )}
+                {pub.invited && (
+                  <span
+                    class="badge-status"
+                    style={{ border: '1px solid var(--color-border)', color: 'var(--color-text-muted)' }}
+                  >
+                    Invited Paper (not SCI/SSCI)
+                  </span>
+                )}
               </div>
 
               <h3 class="text-base sm:text-lg font-bold mb-1.5" style={{ color: 'var(--color-heading)' }}>

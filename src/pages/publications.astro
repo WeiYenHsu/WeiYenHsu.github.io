@@ -9,7 +9,8 @@ const publications = loadPublications();
 const books = loadBooks();
 const patents = loadPatents();
 
-const journalCount = publications.filter((p) => p.category === 'Journal').length;
+const journalCount = publications.filter((p) => p.category === 'Journal' && !p.invited).length;
+const invitedCount = publications.filter((p) => p.category === 'Journal' && p.invited).length;
 const conferenceCount = publications.filter((p) => p.category === 'Conference').length;
 ---
 
@@ -26,7 +27,7 @@ const conferenceCount = publications.filter((p) => p.category === 'Conference').
       <h1>Publications &amp; Patents</h1>
       <div class="section-rule" />
       <p class="measure-prose text-base" style="color: var(--color-text);">
-        Complete index of <strong>{journalCount}</strong> SCI/SSCI journal articles,{' '}
+        Complete index of <strong>{journalCount}</strong> SCI/SSCI journal articles{invitedCount > 0 && <> (plus {invitedCount} invited journal paper{invitedCount === 1 ? '' : 's'})</>},{' '}
         <strong>{conferenceCount}</strong> conference papers, <strong>{books.length}</strong> books and book chapters, and{' '}
         <strong>{patents.length}</strong> U.S. &amp; Taiwan invention patents. Filter by venue type, year, research pillar, or copy clean BibTeX citations.
       </p>
