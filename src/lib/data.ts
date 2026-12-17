@@ -11,6 +11,7 @@ export interface SiteData {
   description: string;
   last_updated: string;
   og_image?: string;
+  cv_pdf?: string;
   pi: {
     name: string;
     name_zh: string;

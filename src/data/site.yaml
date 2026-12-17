@@ -5,6 +5,7 @@ site_title: "Vision and Intelligent Learning Lab (VILL) | Prof. Wei-Yen Hsu"
 description: "Vision and Intelligent Learning Lab (視覺與智慧學習實驗室) led by Prof. Wei-Yen Hsu at the College of Artificial Intelligence, National Yang Ming Chiao Tung University (NYCU)."
 last_updated: "2026-12-17"
 og_image: "/assets/images/og-card.png"
+cv_pdf: "/assets/files/Wei-Yen_Hsu_CV.pdf"
 
 pi:
   name: "Wei-Yen Hsu"
