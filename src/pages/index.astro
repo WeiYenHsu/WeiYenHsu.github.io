@@ -50,11 +50,23 @@ const pillarIcons = ['layers', 'eye', 'brain'] as const;
             <span>Email</span>
           </a>
           <a href="/join" class="btn-pill btn-pill-accent">
-            <span>Prospective Students / 實驗室招生</span>
+            <span>Join Us / 招生</span>
           </a>
           <a href="/publications" class="btn-pill btn-pill-outline">
             <span>Publications ({allPubs.length})</span>
           </a>
+          {site.cv_pdf && (
+            <a
+              href={site.cv_pdf}
+              class="btn-pill btn-pill-outline"
+              target="_blank"
+              rel="noopener"
+              aria-label="Download CV (PDF)"
+            >
+              <LucideIcon name="file-text" size={18} />
+              <span>Download CV</span>
+            </a>
+          )}
         </div>
 
         <div class="flex flex-wrap items-center gap-5 pt-2 text-sm">
