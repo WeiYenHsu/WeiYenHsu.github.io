@@ -157,7 +157,15 @@ export interface ServiceData {
   reviewer_summary?: string;
   reviewer_highlights?: string[];
   reviewers: string[];
-  courses: { code?: string; title: string; term?: string; level?: string }[];
+  courses: {
+    code?: string;
+    title: string;
+    title_zh?: string;
+    term?: string;
+    term_zh?: string;
+    level?: string;
+    level_zh?: string;
+  }[];
 }
 
 function readYaml<T>(filename: string): T {

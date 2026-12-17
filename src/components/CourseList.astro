@@ -1,0 +1,50 @@
+---
+/**
+ * Courses taught at NYCU, grouped by term. Shared by /service and /join.
+ * primary="en": English title first (Service page); primary="zh": Chinese first (Join page).
+ */
+import type { ServiceData } from '../lib/data';
+
+interface Props {
+  courses: ServiceData['courses'];
+  primary?: 'en' | 'zh';
+}
+
+const { courses, primary = 'en' } = Astro.props;
+const zhFirst = primary === 'zh';
+const terms = [
+  { key: 'Fall', zh: '上學期' },
+  { key: 'Spring', zh: '下學期' },
+];
+---
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+  {terms.map((term) => {
+    const list = courses.filter((c) => c.term === term.key);
+    if (list.length === 0) return null;
+    return (
+      <div class="academic-card space-y-3" style="background-color: var(--color-bg);">
+        <p class="text-xs font-bold uppercase tracking-wider" style="color: var(--color-accent);">
+          {zhFirst ? `${term.zh} / ${term.key} Semester` : `${term.key} Semester (${term.zh})`}
+        </p>
+        <ul class="space-y-3">
+          {list.map((c) => (
+            <li class="space-y-0.5">
+              <p class="font-bold text-base" style="color: var(--color-heading);">
+                {zhFirst ? c.title_zh ?? c.title : c.title}
+              </p>
+              <p class="text-sm" style="color: var(--color-text-muted);">
+                {zhFirst ? c.title : c.title_zh}
+                {(c.level || c.level_zh) && (
+                  <span class="badge-status badge-info ml-2 align-middle">
+                    {zhFirst ? c.level_zh ?? c.level : c.level}
+                  </span>
+                )}
+              </p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    );
+  })}
+</div>

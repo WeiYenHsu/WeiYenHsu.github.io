@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import LucideIcon from '../components/LucideIcon.astro';
+import CourseList from '../components/CourseList.astro';
 import { loadService, loadSiteData } from '../lib/data';
 
 const site = loadSiteData();
@@ -124,18 +125,8 @@ const service = loadService();
         <div class="space-y-4">
           <h2>Teaching &amp; Courses</h2>
           <div class="section-rule" />
-          <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {service.courses.map((course) => (
-              <div class="academic-card" style="background-color: var(--color-bg);">
-                <p class="font-bold text-base" style="color: var(--color-heading);">
-                  {course.code ? `${course.code} — ` : ''}{course.title}
-                </p>
-                <p class="text-sm" style="color: var(--color-text-muted);">
-                  {[course.level, course.term].filter(Boolean).join(' · ')}
-                </p>
-              </div>
-            ))}
-          </div>
+          <p class="text-sm" style="color: var(--color-text-muted);">Graduate courses at NYCU (陽明交大開設課程)</p>
+          <CourseList courses={service.courses} primary="en" />
         </div>
       )}
     </div>
