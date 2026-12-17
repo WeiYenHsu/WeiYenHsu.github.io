@@ -41,9 +41,9 @@ links:
     url: "https://www.scopus.com/authid/detail.uri?authorId=24821138400"
 
 metrics:
-  - value: "91"
+  - value: "93"
     label: "SCI / SSCI Journal Papers"
-    period: "2007–2026 (CV listed)"
+    period: "Career total, 2007–2026"
   - value: "16"
     label: "NSTC Recommended Journals"
     period: "2021–2026 (Intelligent Computing)"
