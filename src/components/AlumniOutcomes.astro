@@ -2,6 +2,7 @@
 /**
  * Alumni outcomes block shared by /people and /join.
  * No student names are shown (Prof. Hsu, 2026-12-17).
+ * Outcomes come from CCU full-time M.S. students (2013–2025); readers are incoming NYCU students.
  * primary="en": English first, Chinese below (People page).
  * primary="zh": Chinese first, English below (Join page, for Taiwanese applicants).
  */
@@ -18,11 +19,12 @@ const zhFirst = primary === 'zh';
 const Heading = headingLevel;
 const summaryMain = zhFirst ? people.alumni_summary_zh ?? people.alumni_summary : people.alumni_summary;
 const summarySub = zhFirst ? people.alumni_summary : people.alumni_summary_zh;
+const track = people.alumni_track_record;
 ---
 
 <div class="space-y-8">
   <div class="space-y-2">
-    <Heading>{zhFirst ? '畢業生去向 / Alumni Outcomes' : 'Alumni Outcomes & Talent Cultivation'}</Heading>
+    <Heading>{zhFirst ? '指導成果 / Mentoring Track Record' : 'Alumni Outcomes & Talent Cultivation'}</Heading>
     <div class="section-rule" />
     <p class="measure-prose text-base pt-1" style="color: var(--color-text);">{summaryMain}</p>
     {summarySub && (
@@ -30,26 +32,20 @@ const summarySub = zhFirst ? people.alumni_summary : people.alumni_summary_zh;
     )}
   </div>
 
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
-    {people.alumni_programs.map((prog) => (
-      <article class="academic-card space-y-3" style="border-top: 3px solid var(--color-accent);">
-        <div class="space-y-1">
-          <h3 class="text-lg font-bold">
-            {zhFirst ? `${prog.title_zh} / ${prog.title}` : `${prog.title} (${prog.title_zh})`}
-          </h3>
-          <p class="text-xs font-bold uppercase tracking-wider" style="color: var(--color-accent);">
-            {prog.tagline}
-          </p>
-        </div>
-        <p class="text-sm leading-relaxed" style="color: var(--color-text);">
-          {zhFirst ? prog.body_zh : prog.body}
-        </p>
-        <p class="text-sm leading-relaxed" style="color: var(--color-text-muted);">
-          {zhFirst ? prog.body : prog.body_zh}
-        </p>
-      </article>
-    ))}
-  </div>
+  <article class="academic-card space-y-3" style="border-top: 3px solid var(--color-accent);">
+    <div class="space-y-1">
+      <h3 class="text-lg font-bold">{zhFirst ? track.title_zh : track.title}</h3>
+      <p class="text-xs font-bold uppercase tracking-wider" style="color: var(--color-accent);">
+        {zhFirst ? '入學時沒有業界經驗 / ' + track.tagline : track.tagline}
+      </p>
+    </div>
+    <p class="measure-prose text-sm leading-relaxed" style="color: var(--color-text);">
+      {zhFirst ? track.body_zh : track.body}
+    </p>
+    <p class="measure-prose text-sm leading-relaxed" style="color: var(--color-text-muted);">
+      {zhFirst ? track.body : track.body_zh}
+    </p>
+  </article>
 
   <div class="space-y-3">
     <p class="text-xs font-bold uppercase tracking-wider" style="color: var(--color-text-muted);">

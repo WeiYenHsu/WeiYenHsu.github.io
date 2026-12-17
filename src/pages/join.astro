@@ -2,18 +2,21 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import JoinBilingual from '../components/JoinBilingual';
 import AlumniOutcomes from '../components/AlumniOutcomes.astro';
+import LucideIcon from '../components/LucideIcon.astro';
 import { loadJoinHtml, loadPeople, loadSiteData } from '../lib/data';
 
 const site = loadSiteData();
 const people = loadPeople();
 const { enHtml, zhHtml } = loadJoinHtml();
+const mailSubject = encodeURIComponent('[申請加入實驗室] 姓名 - 學制');
 ---
 
 <BaseLayout
   title={`Join Us / 實驗室招生 | ${site.lab_name} (${site.lab_short})`}
-  description="Recruiting guide in English and Traditional Chinese for Ph.D., M.S., and undergraduate researchers at Vision and Intelligent Learning Lab, NYCU."
+  description="Recruiting Ph.D. students, M.S. students, and industry-program M.S. students at the Vision and Intelligent Learning Lab, NYCU (Tainan Campus). 招收博士生、碩士生與產碩生。"
   activePath="/join"
 >
+  <!-- Hero -->
   <section class="py-12 sm:py-16 border-b" style="border-color: var(--color-border);">
     <div class="container-page space-y-4">
       <p class="text-xs font-bold uppercase tracking-wider" style="color: var(--color-accent);">
@@ -22,18 +25,56 @@ const { enHtml, zhHtml } = loadJoinHtml();
       <h1>Join Our Lab / 加入視覺與智慧學習實驗室</h1>
       <div class="section-rule" />
       <p class="measure-prose text-base" style="color: var(--color-text);">
-        Recruiting Ph.D. students, M.S. students, and undergraduate researchers at NYCU College of Artificial Intelligence (Tainan Campus). Switch freely between Traditional Chinese and English below.
+        招收<strong>博士生、碩士生（一般碩）與產碩生</strong>。實驗室位於國立陽明交通大學智慧科學暨綠能學院（台南校區）。錄取或有意報考的同學，歡迎來信約時間面談。
+      </p>
+      <p class="measure-prose text-sm" style="color: var(--color-text-muted);">
+        Recruiting Ph.D. students, M.S. students, and industry-program M.S. students at NYCU College of Artificial Intelligence (Tainan Campus). Admitted and prospective students are welcome to email Prof. Hsu to arrange a meeting.
+      </p>
+      <div class="flex flex-wrap gap-3 pt-2">
+        <a href={`mailto:${site.contact.email}?subject=${mailSubject}`} class="btn-pill btn-pill-accent">
+          <LucideIcon name="mail" size={18} />
+          <span>寫信約面談 / Email Prof. Hsu</span>
+        </a>
+        <a href="#guide" class="btn-pill btn-pill-outline">
+          <LucideIcon name="book-open" size={18} />
+          <span>研究主題與申請方式 / Guide</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Programs -->
+  <section class="py-12 border-b" style="border-color: var(--color-border);">
+    <div class="container-page space-y-6">
+      <div class="space-y-2">
+        <h2>招收學制 / Programs</h2>
+        <div class="section-rule" />
+      </div>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+        {people.join_programs.map((prog) => (
+          <article class="academic-card space-y-2" style="border-top: 3px solid var(--color-accent);">
+            <h3 class="text-lg font-bold">{prog.title_zh}</h3>
+            <p class="text-xs font-bold uppercase tracking-wider" style="color: var(--color-accent);">{prog.title}</p>
+            <p class="text-sm leading-relaxed pt-1" style="color: var(--color-text);">{prog.body_zh}</p>
+            <p class="text-sm leading-relaxed" style="color: var(--color-text-muted);">{prog.body}</p>
+          </article>
+        ))}
+      </div>
+      <p class="text-sm" style="color: var(--color-text-muted);">
+        學制細節（獎助、合作企業等）請洽院辦，或面談時直接問老師。 / For program details, please contact the college office or ask during the meeting.
       </p>
     </div>
   </section>
 
+  <!-- Track record -->
   <section class="py-12 border-b" style="border-color: var(--color-border);">
     <div class="container-page">
       <AlumniOutcomes people={people} primary="zh" />
     </div>
   </section>
 
-  <section class="py-12">
+  <!-- Bilingual guide -->
+  <section id="guide" class="py-12 scroll-mt-20">
     <div class="container-page">
       <JoinBilingual
         client:load

@@ -122,10 +122,16 @@ export interface PeopleData {
   };
   alumni_summary: string;
   alumni_summary_zh?: string;
-  alumni_programs: {
+  alumni_track_record: {
     title: string;
     title_zh: string;
     tagline: string;
+    body: string;
+    body_zh: string;
+  };
+  join_programs: {
+    title: string;
+    title_zh: string;
     body: string;
     body_zh: string;
   }[];
