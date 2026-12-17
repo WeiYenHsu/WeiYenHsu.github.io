@@ -8,10 +8,11 @@ import type { ServiceData } from '../lib/data';
 interface Props {
   courses: ServiceData['courses'];
   primary?: 'en' | 'zh';
+  zhOnly?: boolean;
 }
 
-const { courses, primary = 'en' } = Astro.props;
-const zhFirst = primary === 'zh';
+const { courses, primary = 'en', zhOnly = false } = Astro.props;
+const zhFirst = zhOnly || primary === 'zh';
 const terms = [
   { key: 'Fall', zh: '上學期' },
   { key: 'Spring', zh: '下學期' },
@@ -25,7 +26,7 @@ const terms = [
     return (
       <div class="academic-card space-y-3" style="background-color: var(--color-bg);">
         <p class="text-xs font-bold uppercase tracking-wider" style="color: var(--color-accent);">
-          {zhFirst ? `${term.zh} / ${term.key} Semester` : `${term.key} Semester (${term.zh})`}
+          {zhOnly ? term.zh : zhFirst ? `${term.zh} / ${term.key} Semester` : `${term.key} Semester (${term.zh})`}
         </p>
         <ul class="space-y-3">
           {list.map((c) => (
@@ -34,9 +35,9 @@ const terms = [
                 {zhFirst ? c.title_zh ?? c.title : c.title}
               </p>
               <p class="text-sm" style="color: var(--color-text-muted);">
-                {zhFirst ? c.title : c.title_zh}
+                {!zhOnly && (zhFirst ? c.title : c.title_zh)}
                 {(c.level || c.level_zh) && (
-                  <span class="badge-status badge-info ml-2 align-middle">
+                  <span class={`badge-status badge-info align-middle ${zhOnly ? '' : 'ml-2'}`}>
                     {zhFirst ? c.level_zh ?? c.level : c.level}
                   </span>
                 )}

@@ -14,19 +14,21 @@ interface Props {
   headingLevel?: 'h2' | 'h3';
   /** Anonymous journal → position cards. Off on /people (Prof. Hsu, 2026-12-17). */
   showExamples?: boolean;
+  /** Chinese only, no English lines (Join page, 2026-12-17). */
+  zhOnly?: boolean;
 }
 
-const { people, primary = 'en', headingLevel = 'h2', showExamples = true } = Astro.props;
-const zhFirst = primary === 'zh';
+const { people, primary = 'en', headingLevel = 'h2', showExamples = true, zhOnly = false } = Astro.props;
+const zhFirst = zhOnly || primary === 'zh';
 const Heading = headingLevel;
 const summaryMain = zhFirst ? people.alumni_summary_zh ?? people.alumni_summary : people.alumni_summary;
-const summarySub = zhFirst ? people.alumni_summary : people.alumni_summary_zh;
+const summarySub = zhOnly ? undefined : zhFirst ? people.alumni_summary : people.alumni_summary_zh;
 const track = people.alumni_track_record;
 ---
 
 <div class="space-y-8">
   <div class="space-y-2">
-    <Heading>{zhFirst ? '指導成果 / Mentoring Track Record' : 'Alumni Outcomes & Talent Cultivation'}</Heading>
+    <Heading>{zhOnly ? '指導成果' : zhFirst ? '指導成果 / Mentoring Track Record' : 'Alumni Outcomes & Talent Cultivation'}</Heading>
     <div class="section-rule" />
     <p class="measure-prose text-base pt-1" style="color: var(--color-text);">{summaryMain}</p>
     {summarySub && (
@@ -38,20 +40,22 @@ const track = people.alumni_track_record;
     <div class="space-y-1">
       <h3 class="text-lg font-bold">{zhFirst ? track.title_zh : track.title}</h3>
       <p class="text-xs font-bold uppercase tracking-wider" style="color: var(--color-accent);">
-        {zhFirst ? '入學時沒有業界經驗 / ' + track.tagline : track.tagline}
+        {zhOnly ? '入學時沒有業界經驗' : zhFirst ? '入學時沒有業界經驗 / ' + track.tagline : track.tagline}
       </p>
     </div>
     <p class="measure-prose text-sm leading-relaxed" style="color: var(--color-text);">
       {zhFirst ? track.body_zh : track.body}
     </p>
-    <p class="measure-prose text-sm leading-relaxed" style="color: var(--color-text-muted);">
-      {zhFirst ? track.body : track.body_zh}
-    </p>
+    {!zhOnly && (
+      <p class="measure-prose text-sm leading-relaxed" style="color: var(--color-text-muted);">
+        {zhFirst ? track.body : track.body_zh}
+      </p>
+    )}
   </article>
 
   <div class="space-y-3">
     <p class="text-xs font-bold uppercase tracking-wider" style="color: var(--color-text-muted);">
-      {zhFirst ? '部分畢業生任職企業 / Selected employers of our graduates' : 'Selected employers of our graduates (部分畢業生任職企業)'}
+      {zhOnly ? '部分畢業生任職企業' : zhFirst ? '部分畢業生任職企業 / Selected employers of our graduates' : 'Selected employers of our graduates (部分畢業生任職企業)'}
     </p>
     <div class="flex flex-wrap gap-2">
       {people.alumni_employers.map((emp) => (
@@ -63,7 +67,7 @@ const track = people.alumni_track_record;
         </span>
       ))}
       <span class="text-xs font-bold px-3.5 py-1.5" style="color: var(--color-text-muted);">
-        {zhFirst ? '等 / and more' : 'and more (等)'}
+        {zhOnly ? '等' : zhFirst ? '等 / and more' : 'and more (等)'}
       </span>
     </div>
   </div>

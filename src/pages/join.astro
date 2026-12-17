@@ -1,45 +1,60 @@
 ---
+/**
+ * Join page: Chinese only (readers are students admitted to NYCU).
+ * International students are generally not accepted, including fully self-funded applicants
+ * (Prof. Hsu, 2026-12-17); a short English notice explains this.
+ * The English guide (src/data/join.md) is kept but not shown.
+ */
 import BaseLayout from '../layouts/BaseLayout.astro';
-import JoinBilingual from '../components/JoinBilingual';
 import AlumniOutcomes from '../components/AlumniOutcomes.astro';
-import LucideIcon from '../components/LucideIcon.astro';
 import CourseList from '../components/CourseList.astro';
+import LucideIcon from '../components/LucideIcon.astro';
 import { loadJoinHtml, loadPeople, loadService, loadSiteData } from '../lib/data';
 
 const site = loadSiteData();
 const people = loadPeople();
 const service = loadService();
-const { enHtml, zhHtml } = loadJoinHtml();
+const { zhHtml } = loadJoinHtml();
 const mailSubject = encodeURIComponent('[申請加入實驗室] 姓名 - 學制');
+const mailHref = `mailto:${site.contact.email}?subject=${mailSubject}`;
 ---
 
 <BaseLayout
-  title={`Join Us / 實驗室招生 | ${site.lab_name} (${site.lab_short})`}
-  description="Recruiting Ph.D. students, M.S. students, and industry-program M.S. students at the Vision and Intelligent Learning Lab, NYCU (Tainan Campus). 招收博士生、碩士生與產碩生。"
+  title={`實驗室招生 / Join Us | ${site.lab_name} (${site.lab_short})`}
+  description="陽明交大智慧科學暨綠能學院（台南校區）視覺與智慧學習實驗室（VILL）招收博士生、碩士生與產碩生。"
   activePath="/join"
+  lang="zh-TW"
 >
   <!-- Hero -->
   <section class="py-12 sm:py-16 border-b" style="border-color: var(--color-border);">
     <div class="container-page space-y-4">
-      <p class="text-xs font-bold uppercase tracking-wider" style="color: var(--color-accent);">
-        Prospective Students · 招生資訊
+      <aside
+        lang="en"
+        class="academic-card text-sm space-y-1"
+        style="background-color: var(--color-surface); border-left: 3px solid var(--color-accent);"
+      >
+        <p class="font-bold" style="color: var(--color-heading);">Note for international applicants</p>
+        <p style="color: var(--color-text);">
+          Because admitting international students requires separate funding arrangements, VILL is generally unable to accept international students at this time. For research collaboration, please contact Prof. Hsu at <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>.
+        </p>
+      </aside>
+
+      <p class="text-xs font-bold uppercase tracking-wider pt-4" style="color: var(--color-accent);">
+        招生資訊
       </p>
-      <h1>Join Our Lab / 加入視覺與智慧學習實驗室</h1>
+      <h1>加入視覺與智慧學習實驗室</h1>
       <div class="section-rule" />
       <p class="measure-prose text-base" style="color: var(--color-text);">
         招收<strong>博士生、碩士生（一般碩）與產碩生</strong>。實驗室位於國立陽明交通大學智慧科學暨綠能學院（台南校區）。錄取或有意報考的同學，歡迎來信約時間面談。
       </p>
-      <p class="measure-prose text-sm" style="color: var(--color-text-muted);">
-        Recruiting Ph.D. students, M.S. students, and industry-program M.S. students at NYCU College of Artificial Intelligence (Tainan Campus). Admitted and prospective students are welcome to email Prof. Hsu to arrange a meeting.
-      </p>
       <div class="flex flex-wrap gap-3 pt-2">
-        <a href={`mailto:${site.contact.email}?subject=${mailSubject}`} class="btn-pill btn-pill-accent">
+        <a href={mailHref} class="btn-pill btn-pill-accent">
           <LucideIcon name="mail" size={18} />
-          <span>寫信約面談 / Email Prof. Hsu</span>
+          <span>寫信約面談</span>
         </a>
         <a href="#guide" class="btn-pill btn-pill-outline">
           <LucideIcon name="book-open" size={18} />
-          <span>研究主題與申請方式 / Guide</span>
+          <span>研究主題與申請方式</span>
         </a>
       </div>
     </div>
@@ -49,21 +64,19 @@ const mailSubject = encodeURIComponent('[申請加入實驗室] 姓名 - 學制'
   <section class="py-12 border-b" style="border-color: var(--color-border);">
     <div class="container-page space-y-6">
       <div class="space-y-2">
-        <h2>招收學制 / Programs</h2>
+        <h2>招收學制</h2>
         <div class="section-rule" />
       </div>
       <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
         {people.join_programs.map((prog) => (
           <article class="academic-card space-y-2" style="border-top: 3px solid var(--color-accent);">
             <h3 class="text-lg font-bold">{prog.title_zh}</h3>
-            <p class="text-xs font-bold uppercase tracking-wider" style="color: var(--color-accent);">{prog.title}</p>
             <p class="text-sm leading-relaxed pt-1" style="color: var(--color-text);">{prog.body_zh}</p>
-            <p class="text-sm leading-relaxed" style="color: var(--color-text-muted);">{prog.body}</p>
           </article>
         ))}
       </div>
       <p class="text-sm" style="color: var(--color-text-muted);">
-        學制細節（獎助、合作企業等）請洽院辦，或面談時直接問老師。 / For program details, please contact the college office or ask during the meeting.
+        學制細節（獎助、合作企業等）請洽院辦，或面談時直接問老師。
       </p>
     </div>
   </section>
@@ -73,10 +86,10 @@ const mailSubject = encodeURIComponent('[申請加入實驗室] 姓名 - 學制'
     <section class="py-12 border-b" style="border-color: var(--color-border);">
       <div class="container-page space-y-6">
         <div class="space-y-2">
-          <h2>開設課程 / Courses</h2>
+          <h2>開設課程</h2>
           <div class="section-rule" />
         </div>
-        <CourseList courses={service.courses} primary="zh" />
+        <CourseList courses={service.courses} zhOnly />
       </div>
     </section>
   )}
@@ -84,23 +97,42 @@ const mailSubject = encodeURIComponent('[申請加入實驗室] 姓名 - 學制'
   <!-- Track record -->
   <section class="py-12 border-b" style="border-color: var(--color-border);">
     <div class="container-page">
-      <AlumniOutcomes people={people} primary="zh" />
+      <AlumniOutcomes people={people} zhOnly />
     </div>
   </section>
 
-  <!-- Bilingual guide -->
+  <!-- Guide (Chinese) + contact -->
   <section id="guide" class="py-12 scroll-mt-20">
     <div class="container-page">
-      <JoinBilingual
-        client:load
-        enHtml={enHtml}
-        zhHtml={zhHtml}
-        email={site.contact.email}
-        phone={site.contact.phone}
-        office={site.contact.office}
-        address={site.contact.address}
-        addressZh={site.contact.address_zh}
-      />
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <article
+          class="lg:col-span-8 academic-card join-prose"
+          style="background-color: var(--color-bg);"
+          set:html={zhHtml}
+        />
+        <aside class="lg:col-span-4 space-y-4">
+          <div class="academic-card space-y-4">
+            <h3 class="text-lg font-bold" style="color: var(--color-heading);">直接聯絡許巍嚴教授</h3>
+            <div class="section-rule" />
+            <div class="space-y-2.5 text-sm">
+              <div>
+                <p class="font-bold" style="color: var(--color-heading);">Email</p>
+                <a href={`mailto:${site.contact.email}`}>{site.contact.email}</a>
+              </div>
+              <div>
+                <p class="font-bold" style="color: var(--color-heading);">研究室分機</p>
+                <p style="color: var(--color-text);">{site.contact.phone}</p>
+              </div>
+              <div>
+                <p class="font-bold" style="color: var(--color-heading);">辦公室與實驗室位置</p>
+                <p style="color: var(--color-text);">{site.contact.office}</p>
+                <p class="text-xs mt-1" style="color: var(--color-text-muted);">{site.contact.address_zh}</p>
+              </div>
+            </div>
+            <a href={mailHref} class="btn-pill btn-pill-accent w-full text-center text-sm">寄信給許老師</a>
+          </div>
+        </aside>
+      </div>
     </div>
   </section>
 </BaseLayout>

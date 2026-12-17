@@ -7,6 +7,8 @@ interface Props {
   title?: string;
   description?: string;
   activePath?: string;
+  /** Main language of the page (DESIGN.md: lang follows the main language). */
+  lang?: string;
 }
 
 const site = loadSiteData();
@@ -14,6 +16,7 @@ const {
   title = site.site_title,
   description = site.description,
   activePath = '/',
+  lang = 'en',
 } = Astro.props;
 
 const navLinks = [
@@ -50,7 +53,7 @@ const personJsonLd = {
 ---
 
 <!doctype html>
-<html lang="en">
+<html lang={lang}>
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
