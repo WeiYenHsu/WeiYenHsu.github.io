@@ -23,6 +23,7 @@ export interface SiteData {
     university_zh: string;
     portrait: string;
     tagline: string;
+    bio_short?: string;
     bio_paragraphs: string[];
   };
   contact: {

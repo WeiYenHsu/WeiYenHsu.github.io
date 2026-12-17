@@ -70,6 +70,19 @@ const hasCurrentMembers =
         </div>
       </div>
 
+      <!-- Full Biography (shortened version appears on the home page) -->
+      <div id="biography" class="space-y-4 scroll-mt-24">
+        <div class="flex items-center gap-2">
+          <LucideIcon name="file-text" size={20} />
+          <h3>Biography</h3>
+        </div>
+        <div class="space-y-4 measure-prose">
+          {site.pi.bio_paragraphs.map((para) => (
+            <p>{para}</p>
+          ))}
+        </div>
+      </div>
+
       <!-- Education & Career Timeline -->
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
         <div class="lg:col-span-5 space-y-4">
