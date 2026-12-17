@@ -64,29 +64,38 @@ current_members:
   ms: []
   undergrad: []
 
-alumni_summary: "Prof. Hsu has supervised or co-supervised 103 graduate theses at National Chung Cheng University (2013–2026): 67 M.S. theses in the full-time programs, 33 in the in-service (executive) M.S. program, and 3 Ph.D. dissertations. Over the past five years, graduate students advised in the lab have co-authored 34 papers in leading SCI/SSCI journals and 15 invention patents, going on to engineering and research positions at TSMC (台積電), MediaTek (聯發科), Google, Realtek (瑞昱), Novatek (聯詠), ITRI (工研院), NCHC (國網中心), and AMI. The five graduates highlighted below were full-time M.S. students (一般碩士班) who joined the lab with no prior industry experience."
+alumni_summary: "Prof. Hsu has supervised or co-supervised 103 graduate theses at National Chung Cheng University (2013–2026): 67 M.S. theses in the full-time programs, 33 in the in-service M.S. program, and 3 Ph.D. dissertations."
+alumni_summary_zh: "許巍嚴教授在中正大學指導（含共同指導）103 篇學位論文（2013–2026）：一般碩士班 67 篇、碩士在職專班 33 篇、博士論文 3 篇。"
 
+# No student names on the public site (2026-12-17). Wording per Prof. Hsu.
+alumni_programs:
+  - title: "Full-time M.S. Program"
+    title_zh: "一般碩士班"
+    tagline: "Students join with no prior industry experience"
+    body: "Many co-author papers in leading SCI/SSCI journals (IEEE TPAMI, TNNLS, TIP, TNSRE) and invention patents during their studies; over the past five years, lab students have contributed to 34 such papers and 15 patents. Nearly all graduates go on to R&D and engineering positions at Hsinchu Science Park companies and multinational firms."
+    body_zh: "入學時沒有業界經驗；在學期間多人發表 IEEE TPAMI、TNNLS、TIP 等頂尖期刊論文並取得發明專利，畢業後幾乎全數進入竹科與外商擔任研發工程師。"
+  - title: "In-service M.S. Program"
+    title_zh: "碩士在職專班"
+    tagline: "Working professionals"
+    body: "Students bring problems from their own workplaces, such as steel and package defect inspection, medical imaging, and smart agriculture, and solve them with deep learning in their theses. Many who changed jobs after graduating moved into AI and engineering roles at companies in the Hsinchu and Southern Taiwan Science Parks."
+    body_zh: "在職學生把工作上的問題帶進論文，用深度學習解決，例如瑕疵檢測、醫學影像、智慧農業。畢業後換工作的學長姐，多數轉到新竹、台南科學園區的 AI 與工程職位。"
+
+# Anonymous examples: full-time M.S. graduates (journal → first position).
 alumni_highlights:
-  - name: "Wei-Chi Chang"
-    degree: "M.S."
-    publication: "IEEE Transactions on Pattern Analysis and Machine Intelligence (IEEE TPAMI), 2023"
+  - publication: "IEEE TPAMI"
     placement: "Google"
-  - name: "Pei-Wen Jian"
-    degree: "M.S."
-    publication: "IEEE Transactions on Neural Networks and Learning Systems (IEEE TNNLS), 2024"
-    placement: "TSMC (台積電新竹測試整合部門)"
-  - name: "Ya-Wen Cheng"
-    degree: "M.S."
-    publication: "IEEE Transactions on Neural Systems and Rehabilitation Engineering (IEEE TNSRE), 2023"
-    placement: "AMI (台北外商)"
-  - name: "Chi-Jui Chung"
-    degree: "M.S."
-    publication: "IEEE Transactions on Image Processing (IEEE TIP), 2021"
-    placement: "MediaTek (聯發科; also received offer from TSMC)"
-  - name: "Wen-Yen Lin"
-    degree: "M.S."
-    publication: "IEEE Transactions on Image Processing (IEEE TIP), 2021"
-    placement: "TSMC (台積電新竹 IT 部門; also received offer from MediaTek)"
+  - publication: "IEEE TNNLS"
+    placement: "TSMC (台積電)"
+  - publication: "IEEE TNSRE"
+    placement: "AMI"
+  - publication: "IEEE TIP"
+    placement: "MediaTek (聯發科)"
+    note: "also received an offer from TSMC"
+    note_zh: "另錄取台積電"
+  - publication: "IEEE TIP"
+    placement: "TSMC (台積電)"
+    note: "also received an offer from MediaTek"
+    note_zh: "另錄取聯發科"
 
 alumni_employers:
   - "TSMC (台積電)"
