@@ -18,6 +18,7 @@ pi:
   university_zh: "國立陽明交通大學"
   portrait: "/assets/images/pi-portrait.jpg"
   tagline: "Bridging deep learning, computer vision, and biomedical AI through structure-preserving, wavelet-aware, and multi-scale architectures."
+  bio_short: "Wei-Yen Hsu is a Professor at the Institute of Computational Intelligence, College of Artificial Intelligence, National Yang Ming Chiao Tung University (NYCU), Taiwan, where he leads the Vision and Intelligent Learning Lab (VILL). His research covers image restoration, computer vision, deep learning, brain-computer interfaces, and medical-imaging decision support, with work published in IEEE TPAMI, IEEE TNNLS, IEEE TIP, and ACM TOMM. He is an IEEE Senior Member and has been named among Stanford's World's Top 2% Scientists every year from 2020 to 2026."
   bio_paragraphs:
     - "Wei-Yen Hsu (許巍嚴) is a Professor at the Institute of Computational Intelligence, College of Artificial Intelligence (智慧科學暨綠能學院 智慧計算與科技研究所), National Yang Ming Chiao Tung University (NYCU, 國立陽明交通大學), Taiwan, which he joined in August 2025. He received the B.S. degree in Mathematics and the M.S. and Ph.D. degrees in Computer Science and Information Engineering from National Cheng Kung University (國立成功大學). Prior to NYCU, he served as Assistant Professor, Associate Professor, and Professor in the Department of Information Management at National Chung Cheng University (國立中正大學, 2012–2025), Assistant Professor at Taipei Medical University (臺北醫學大學, 2011–2012), Postdoctoral Fellow at Academia Sinica (中央研究院統計科學研究所, 2010–2011), and R&D Engineer at Phison Electronics (群聯電子, 2008–2010)."
     - "He leads the Vision and Intelligent Learning Lab (VILL, 視覺與智慧學習實驗室), focusing on image processing, computer vision, deep learning, brain-computer interfaces (BCI), and medical imaging clinical decision support. Devoting himself closely to research and hands-on system design, he serves as the first and/or corresponding author of nearly all of his publications. His team's work spans IEEE TPAMI, IEEE TNNLS, IEEE TIP, ACM TOMM, IEEE T-ITS, IEEE TIM, and IEEE TNSRE, alongside 25 U.S. and Taiwan invention patents."
@@ -48,6 +49,6 @@ metrics:
   - value: "25"
     label: "Invention Patents"
     period: "6 U.S. & 19 Taiwan (2015–2026)"
-  - value: "7 Consecutive Years"
+  - value: "7"
     label: "World's Top 2% Scientists"
-    period: "2020–2026 (Lifetime & Annual)"
+    period: "Consecutive years, 2020–2026 (Lifetime & Annual)"
