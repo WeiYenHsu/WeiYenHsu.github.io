@@ -39,7 +39,7 @@ function countByTopic(topicId: string): number {
       {research.pillars.map((pillar, idx) => {
         const paperCount = countByTopic(pillar.id);
         return (
-          <article class="academic-card p-6 sm:p-8 space-y-5">
+          <article id={pillar.id} class="academic-card p-6 sm:p-8 space-y-5 scroll-mt-20">
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b pb-4" style="border-color: var(--color-border);">
               <div class="flex items-start gap-3">
                 <div
@@ -110,7 +110,8 @@ function countByTopic(topicId: string): number {
 
   <!-- Connected Series Story -->
   <section
-    class="py-14 border-t"
+    id="progression"
+    class="py-14 border-t scroll-mt-20"
     style="background-color: var(--color-surface); border-color: var(--color-border);"
   >
     <div class="container-page space-y-8">

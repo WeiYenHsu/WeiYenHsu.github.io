@@ -44,6 +44,8 @@ export interface ResearchData {
     tag: string;
     title: string;
     title_zh: string;
+    /** One-sentence version for the homepage card; full summary lives on /research. */
+    teaser?: string;
     summary: string;
     keywords: string[];
     representative_venues: string[];

@@ -9,7 +9,6 @@ const research = loadResearchData();
 const news = loadNews().slice(0, 6);
 const allPubs = loadPublications();
 const selectedPubs = allPubs.filter((p) => p.selected).slice(0, 6);
-const pubsByKey = new Map(allPubs.map((p) => [p.key, p]));
 
 const pillarIcons = ['layers', 'eye', 'brain'] as const;
 ---
@@ -184,21 +183,24 @@ const pillarIcons = ['layers', 'eye', 'brain'] as const;
                 </p>
               </div>
               <p class="text-sm" style="color: var(--color-text);">
-                {pillar.summary}
+                {pillar.teaser ?? pillar.summary}
               </p>
             </div>
 
-            <div class="pt-3 border-t flex items-center justify-between gap-2" style="border-color: var(--color-border);">
-              <span class="text-xs font-semibold" style="color: var(--color-text-muted);">
+            <div class="pt-3 border-t space-y-2" style="border-color: var(--color-border);">
+              <p class="text-xs font-semibold" style="color: var(--color-text-muted);">
                 {pillar.representative_venues.slice(0, 3).join(' · ')}
+              </p>
+              <span class="flex items-center gap-4">
+                <a href={`/research#${pillar.id}`} class="text-xs font-bold inline-flex items-center gap-1">
+                  <span>Learn more</span>
+                  <LucideIcon name="arrow-right" size={14} />
+                </a>
+                <a href={`/publications?topic=${pillar.id}`} class="text-xs font-bold inline-flex items-center gap-1">
+                  <span>Papers</span>
+                  <LucideIcon name="arrow-right" size={14} />
+                </a>
               </span>
-              <a
-                href={`/publications?topic=${pillar.id}`}
-                class="text-xs font-bold shrink-0 inline-flex items-center gap-1"
-              >
-                <span>Papers</span>
-                <LucideIcon name="arrow-right" size={14} />
-              </a>
             </div>
           </article>
         ))}
@@ -206,50 +208,24 @@ const pillarIcons = ['layers', 'eye', 'brain'] as const;
     </div>
   </section>
 
-  <!-- Representative Connected Research Chain -->
-  <section class="py-14">
-    <div class="container-page space-y-6">
-      <div class="space-y-2">
-        <h2>Connected Line of Research (2021–2025)</h2>
-        <div class="section-rule" />
-        <p class="text-sm measure-prose pt-1" style="color: var(--color-text-muted);">
-          {research.series_chain.intro}
-        </p>
-      </div>
-
-      <ol class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-        {research.series_chain.steps.map((item) => {
-          const doi = pubsByKey.get(item.cite_key)?.doi;
-          return (
-            <li class="academic-card flex flex-col justify-between gap-4">
-              <div class="space-y-2.5">
-                <div class="flex items-center justify-between gap-3">
-                  <span
-                    class="text-xs font-black px-2.5 py-0.5 rounded-full whitespace-nowrap"
-                    style="background-color: var(--color-primary); color: var(--color-on-primary);"
-                  >
-                    Step {item.step}
-                  </span>
-                  <span class="text-xs font-bold whitespace-nowrap" style="color: var(--color-accent);">
-                    {item.venue} · {item.year}
-                  </span>
-                </div>
-                <h3 class="text-base font-bold leading-snug">{item.problem}</h3>
-                <p class="text-sm" style="color: var(--color-text-muted);">
-                  {item.summary}
-                </p>
-              </div>
-              <p class="text-xs font-medium pt-3 border-t" style="border-color: var(--color-border); color: var(--color-text);">
-                {doi ? (
-                  <a href={`https://doi.org/${doi}`} target="_blank" rel="noopener noreferrer">{item.paper}</a>
-                ) : (
-                  item.paper
-                )}
-              </p>
-            </li>
-          );
-        })}
-      </ol>
+  <!-- Connected line of research: one-line summary; full version on /research#progression -->
+  <section class="py-8 border-b" style="border-color: var(--color-border);">
+    <div class="container-page flex flex-col md:flex-row md:items-center gap-3 md:gap-6">
+      <p class="text-xs font-bold uppercase tracking-wider shrink-0" style="color: var(--color-accent);">
+        Connected Line of Research (2021–2025)
+      </p>
+      <p class="text-sm flex-1" style="color: var(--color-text);">
+        {research.series_chain.steps.map((item, i) => (
+          <>
+            {i > 0 && <span class="px-1.5" style="color: var(--color-text-muted);">→</span>}
+            <span class="whitespace-nowrap">{item.problem}</span>
+          </>
+        ))}
+      </p>
+      <a href="/research#progression" class="text-sm font-bold inline-flex items-center gap-1.5 shrink-0">
+        <span>See the progression</span>
+        <LucideIcon name="arrow-right" size={16} />
+      </a>
     </div>
   </section>
 
