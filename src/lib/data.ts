@@ -10,6 +10,7 @@ export interface SiteData {
   site_title: string;
   description: string;
   last_updated: string;
+  og_image?: string;
   pi: {
     name: string;
     name_zh: string;

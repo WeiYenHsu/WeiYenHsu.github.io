@@ -23,6 +23,29 @@ const navLinks = [
   { href: '/people', label: 'People' },
   { href: '/service', label: 'Service' },
 ];
+
+// Social sharing & search metadata (all values come from src/data/site.yaml)
+const canonicalUrl = new URL(Astro.url.pathname, Astro.site).href;
+const ogImageUrl = new URL(site.og_image ?? site.pi.portrait, Astro.site).href;
+const isHome = activePath === '/';
+const personJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: site.pi.name,
+  alternateName: site.pi.name_zh,
+  jobTitle: site.pi.title,
+  honorificSuffix: site.pi.honorific,
+  url: new URL('/', Astro.site).href,
+  image: new URL(site.pi.portrait, Astro.site).href,
+  email: `mailto:${site.contact.email}`,
+  affiliation: {
+    '@type': 'CollegeOrUniversity',
+    name: site.pi.university,
+    alternateName: site.pi.university_zh,
+    department: { '@type': 'Organization', name: site.pi.department },
+  },
+  sameAs: site.links.map((link) => link.url),
+};
 ---
 
 <!doctype html>
@@ -32,6 +55,30 @@ const navLinks = [
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta name="author" content={`${site.pi.name} (${site.pi.name_zh})`} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href={site.pi.portrait} />
+
+    <!-- Open Graph / social share preview (LINE, Facebook, X, Slack) -->
+    <meta property="og:type" content={isHome ? 'profile' : 'website'} />
+    <meta property="og:site_name" content={`${site.lab_name} (${site.lab_short})`} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:locale:alternate" content="zh_TW" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    {isHome && (
+      <script type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />
+    )}
 
     <!-- Prevent theme flash on reload -->
     <script is:inline>
