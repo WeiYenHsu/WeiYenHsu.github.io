@@ -158,6 +158,11 @@ export interface ServiceData {
   memberships: { role: string; detail: string }[];
   reviewer_summary?: string;
   reviewer_highlights?: string[];
+  /** Years the recorded list covers, e.g. "2008–2024". */
+  reviewer_records?: string;
+  reviewer_records_through?: string;
+  reviewer_note?: string;
+  reviewer_note_zh?: string;
   reviewers: string[];
   courses: {
     code?: string;

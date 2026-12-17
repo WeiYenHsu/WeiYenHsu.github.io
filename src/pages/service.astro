@@ -109,7 +109,11 @@ const service = loadService();
           )}
           <details class="reviewer-details pt-3 border-t" style="border-color: var(--color-border);">
             <summary class="inline-flex items-center gap-1.5 text-sm font-bold cursor-pointer" style="color: var(--color-link);">
-              <span class="reviewer-details-closed">Show all {service.reviewers.length} entries / 展開全部</span>
+              <span class="reviewer-details-closed">
+                {service.reviewer_records
+                  ? `Show recorded list (${service.reviewer_records}) / 展開清單（記錄至 ${service.reviewer_records_through} 年）`
+                  : `Show all ${service.reviewers.length} entries / 展開全部`}
+              </span>
               <span class="reviewer-details-open">Hide full list / 收合</span>
             </summary>
             <ul class="mt-4 grid grid-cols-1 md:grid-cols-2 gap-x-6 gap-y-2 text-sm list-disc pl-5" style="color: var(--color-text);">
@@ -117,6 +121,12 @@ const service = loadService();
                 <li>{rev}</li>
               ))}
             </ul>
+            {service.reviewer_note && (
+              <p class="mt-4 text-xs" style="color: var(--color-text-muted);">
+                {service.reviewer_note}
+                {service.reviewer_note_zh && <span class="ml-1">{service.reviewer_note_zh}</span>}
+              </p>
+            )}
           </details>
         </div>
       </div>
