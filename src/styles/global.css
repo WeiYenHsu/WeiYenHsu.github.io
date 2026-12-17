@@ -308,6 +308,31 @@
     border-radius: 4px;
   }
 
+  /* Native <details> expander (zero-JS), used for the full reviewer list */
+  .reviewer-details > summary {
+    list-style: none;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+  .reviewer-details > summary::-webkit-details-marker {
+    display: none;
+  }
+  .reviewer-details > summary::after {
+    content: "▾";
+    font-size: 0.875em;
+    transition: transform var(--transition);
+  }
+  .reviewer-details[open] > summary::after {
+    transform: rotate(180deg);
+  }
+  .reviewer-details .reviewer-details-open,
+  .reviewer-details[open] .reviewer-details-closed {
+    display: none;
+  }
+  .reviewer-details[open] .reviewer-details-open {
+    display: inline;
+  }
+
   /* Sticky navbar scroll state */
   .site-header {
     position: sticky;

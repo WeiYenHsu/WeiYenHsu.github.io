@@ -139,6 +139,8 @@ export interface ServiceData {
   honors: { year: string; title: string; detail: string }[];
   editorial: { journal: string; role: string; period: string; note?: string }[];
   memberships: { role: string; detail: string }[];
+  reviewer_summary?: string;
+  reviewer_highlights?: string[];
   reviewers: string[];
   courses: { code?: string; title: string; term?: string; level?: string }[];
 }
