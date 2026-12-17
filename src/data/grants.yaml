@@ -1,3 +1,19 @@
+- title: "Industrial Foundation Models and Core AIoT Technologies for Smart Manufacturing (2/2)"
+  title_zh: "智慧製造導向之工業基礎模型與 AIoT 核心技術研究計畫 (2/2)"
+  agency: "National Science and Technology Council (NSTC Strategic Project, 國科會一般策略專案計畫)"
+  grant_id: "NSTC115-2634-F-A49-013-"
+  role: "Co-Principal Investigator"
+  period: "2026/11–2027/10"
+  active: true
+
+- title: "Industrial Foundation Models and Core AIoT Technologies for Smart Manufacturing (1/2)"
+  title_zh: "智慧製造導向之工業基礎模型與 AIoT 核心技術研究計畫 (1/2)"
+  agency: "National Science and Technology Council (NSTC Strategic Project, 國科會一般策略專案計畫)"
+  grant_id: "MOST115-2634-F-A49-014-"
+  role: "Co-Principal Investigator"
+  period: "2026/05–2026/10"
+  active: false
+
 - title: "Decision Support System for Predicting Image Quality Grading by Combining Mammography and CR Factors"
   title_zh: "結合乳房 X 光攝影與 CR 因子於影像品質分級預測之決策支援系統"
   agency: "National Science and Technology Council (NSTC, 國科會)"
