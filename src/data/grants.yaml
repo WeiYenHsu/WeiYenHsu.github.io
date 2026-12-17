@@ -1,0 +1,111 @@
+- title: "Decision Support System for Predicting Image Quality Grading by Combining Mammography and CR Factors"
+  title_zh: "結合乳房 X 光攝影與 CR 因子於影像品質分級預測之決策支援系統"
+  agency: "National Science and Technology Council (NSTC, 國科會)"
+  grant_id: "NSTC114-2410-H-194-075-MY2 / NSTC114-2410-H-A49-089-MY2"
+  role: "Principal Investigator"
+  period: "2025/08–2027/07"
+  active: true
+
+- title: "Command and Monitoring Center Design for Sustainable Smart Cities (2/2) — Subproject: Image Enhancement and Detection Improvement for Sustainable Smart Cities"
+  title_zh: "永續智慧城市之指揮與監控中心設計 (2/2)（子計畫：永續智慧城市之影像強化與檢測提升）"
+  agency: "National Science and Technology Council (NSTC AI Theme Project)"
+  grant_id: "MOST111-2634-F-194-003-"
+  role: "Co-Principal Investigator"
+  period: "2022/11–2023/10"
+  active: false
+
+- title: "Decision Support System for Grading Prediction of Vesicoureteral Reflux by Combining Voiding Cystourethrography and CR Factors"
+  title_zh: "結合排尿時膀胱尿道攝影與 CR 因子於逆流程度分級預測之決策支援系統"
+  agency: "Ministry of Science and Technology (MOST, 科技部)"
+  grant_id: "MOST111-2410-H-194-038-MY3"
+  role: "Principal Investigator"
+  period: "2022/08–2025/07"
+  active: false
+
+- title: "Command and Monitoring Center Design for Sustainable Smart Cities — Data Governance (1/2) — Subproject: Image Enhancement and Detection Improvement"
+  title_zh: "永續智慧城市之指揮與監控中心設計--永續智慧城市之資料治理 (1/2)（子計畫：永續智慧城市之影像強化與檢測提升）"
+  agency: "Ministry of Science and Technology (MOST AI Theme Project)"
+  grant_id: "MOST110-2634-F-194-006-"
+  role: "Co-Principal Investigator"
+  period: "2021/11–2022/10"
+  active: false
+
+- title: "Taiwan-India Joint Research Center on Artificial Intelligence Operations Project-II (1/3)"
+  title_zh: "臺印度人工智慧海外科研中心維運計畫-II (1/3)"
+  agency: "Ministry of Science and Technology (MOST, 配合國家科技外交計畫)"
+  grant_id: "MOST110-2927-I-194-001-"
+  role: "Co-Principal Investigator"
+  period: "2021/09–2022/08"
+  active: false
+
+- title: "Improving Single Images in Severe Adverse Environments to Enhance Object Detection (2030 Cross-Generation Young Scholars Program: Excellent Young Scholars)"
+  title_zh: "改善外在環境非常惡劣的單張影像以強化物體檢測之研究（110 年度 2030 跨世代年輕學者方案：優秀年輕學者）"
+  agency: "Ministry of Science and Technology (MOST, 智慧計算學門)"
+  grant_id: "MOST110-2221-E-194-027-MY3"
+  role: "Principal Investigator"
+  period: "2021/08–2024/07"
+  active: false
+
+- title: "Decision Support System for Osteoporosis Detection Combining Hip X-Ray Imaging and Clinical Risk Factors"
+  title_zh: "結合髖關節 X 光影像與臨床危險因子於骨質疏鬆偵測之決策支援系統"
+  agency: "Ministry of Science and Technology (MOST, 科技部)"
+  grant_id: "MOST108-2410-H-194-088-MY3"
+  role: "Principal Investigator"
+  period: "2019/08–2022/07"
+  active: false
+
+- title: "Decision Support System for Cardiac Structural Abnormality Detection Combining Echocardiography and CRP Factors"
+  title_zh: "結合心臟超音波影像與 CRP 因子於心臟結構異常偵測之決策支援系統"
+  agency: "Ministry of Science and Technology (MOST, 科技部)"
+  grant_id: "MOST105-2410-H-194-059-MY3"
+  role: "Principal Investigator"
+  period: "2016/08–2019/07"
+  active: false
+
+- title: "Next-Generation Customized Design and Manufacturing System for Digital Dental Implants and Orthodontics (2/2)"
+  title_zh: "次世代數位植牙與牙齒矯正客製化設計製造系統 (2/2)（大產學計畫）"
+  agency: "Ministry of Science and Technology (MOST Industry-Academia Project)"
+  grant_id: "MOST104-2622-E-194-003-CC2"
+  role: "Co-Principal Investigator"
+  period: "2015/02–2016/06"
+  active: false
+
+- title: "Application of EEG Signal Recognition to Virtual Reality"
+  title_zh: "應用腦波訊號識別於虛擬實境"
+  agency: "Ministry of Science and Technology (MOST, 科技部)"
+  grant_id: "MOST103-2410-H-194-070-MY2"
+  role: "Principal Investigator"
+  period: "2014/08–2016/07"
+  active: false
+
+- title: "Next-Generation Customized Design and Manufacturing System for Digital Dental Implants and Orthodontics (1/2)"
+  title_zh: "次世代數位植牙與牙齒矯正客製化設計製造系統 (1/2)（大產學計畫）"
+  agency: "National Science Council (NSC Industry-Academia Project)"
+  grant_id: "NSC103-2622-E-194-003-CC2"
+  role: "Co-Principal Investigator"
+  period: "2014/02–2015/01"
+  active: false
+
+- title: "Multi-Channel Continuous EEG Signal Analysis: Application to Real-Time Portable Wireless Devices"
+  title_zh: "多頻道連續腦波訊號分析之研究：應用於即時可攜式無線裝置"
+  agency: "National Science Council (NSC, 國科會)"
+  grant_id: "NSC102-2633-E-194-002"
+  role: "Principal Investigator"
+  period: "2013/10–2014/09"
+  active: false
+
+- title: "Multi-Period EEG Recognition System Using Synchronization Features and Adaptive Neural Networks"
+  title_zh: "使用同步性特徵與可適應性神經網路之多時段腦波辨識系統"
+  agency: "National Science Council (NSC, 國科會)"
+  grant_id: "NSC101-2221-E-038-004 / NSC101-2221-E-194-066"
+  role: "Principal Investigator"
+  period: "2012/08–2013/07"
+  active: false
+
+- title: "Two-Layer Recognition Architecture for Continuous EEG Signal Analysis"
+  title_zh: "使用兩階層辨識架構於連續腦波訊號分析之研究"
+  agency: "National Science Council (NSC, 新人隨到隨審)"
+  grant_id: "NSC101-2320-B-038-001"
+  role: "Principal Investigator"
+  period: "2012/01–2012/07"
+  active: false

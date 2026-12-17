@@ -1,0 +1,52 @@
+lab_name: "Vision and Intelligent Learning Lab"
+lab_short: "VILL"
+lab_name_zh: "視覺與智慧學習實驗室"
+site_title: "Vision and Intelligent Learning Lab (VILL) | Prof. Wei-Yen Hsu"
+description: "Vision and Intelligent Learning Lab (視覺與智慧學習實驗室) led by Prof. Wei-Yen Hsu at the College of Artificial Intelligence, National Yang Ming Chiao Tung University (NYCU)."
+last_updated: "2026-12-17"
+
+pi:
+  name: "Wei-Yen Hsu"
+  name_zh: "許巍嚴"
+  title: "Professor"
+  title_zh: "教授"
+  honorific: "IEEE Senior Member"
+  department: "Institute of Computational Intelligence, College of Artificial Intelligence"
+  department_zh: "智慧科學暨綠能學院 智慧計算與科技研究所"
+  university: "National Yang Ming Chiao Tung University (NYCU)"
+  university_zh: "國立陽明交通大學"
+  portrait: "/assets/images/pi-portrait.jpg"
+  tagline: "Bridging deep learning, computer vision, and biomedical AI through structure-preserving, wavelet-aware, and multi-scale architectures."
+  bio_paragraphs:
+    - "Wei-Yen Hsu (許巍嚴) is a Professor at the Institute of Computational Intelligence, College of Artificial Intelligence (智慧科學暨綠能學院 智慧計算與科技研究所), National Yang Ming Chiao Tung University (NYCU, 國立陽明交通大學), Taiwan, which he joined in August 2025. He received the B.S. degree in Mathematics and the M.S. and Ph.D. degrees in Computer Science and Information Engineering from National Cheng Kung University (國立成功大學). Prior to NYCU, he served as Assistant Professor, Associate Professor, and Professor in the Department of Information Management at National Chung Cheng University (國立中正大學, 2012–2025), Assistant Professor at Taipei Medical University (臺北醫學大學, 2011–2012), Postdoctoral Fellow at Academia Sinica (中央研究院統計科學研究所, 2010–2011), and R&D Engineer at Phison Electronics (群聯電子, 2008–2010)."
+    - "He leads the Vision and Intelligent Learning Lab (VILL, 視覺與智慧學習實驗室), focusing on image processing, computer vision, deep learning, brain-computer interfaces (BCI), and medical imaging clinical decision support. Devoting himself closely to research and hands-on system design, he serves as the first and/or corresponding author of nearly all of his publications. His team's work spans IEEE TPAMI, IEEE TNNLS, IEEE TIP, ACM TOMM, IEEE T-ITS, IEEE TIM, and IEEE TNSRE, alongside 25 U.S. and Taiwan invention patents."
+    - "Prof. Hsu is a Founding Member of the Brain-Computer Interface Society, an IEEE Senior Member, and serves on editorial boards including IEEE Access, Scientific Reports, BMC Medical Informatics and Decision Making, PLoS One, BMC Digital Health, and Frontiers in Imaging. He has been named among Stanford's World's Top 2% Scientists for seven consecutive years (2020–2026) in both Lifetime and Annual rankings, and received the IICM 2025 K. T. Li Breakthrough Award (中華民國資訊學會 李國鼎穿石獎)."
+
+contact:
+  email: "shenswy@nycu.edu.tw"
+  phone: "06-3032121 #57909"
+  office: "Chimei Building R527, Tainan Campus (奇美樓 R527，台南校區)"
+  address: "No. 301, Sec. 2, Gaofa 3rd Rd., Guiren Dist., Tainan City 711, Taiwan"
+  address_zh: "711 台南市歸仁區高發三路二段 301 號"
+
+links:
+  - label: "Google Scholar"
+    url: "https://scholar.google.com/citations?user=ZiQApwMAAAAJ"
+  - label: "NYCU Faculty (EN)"
+    url: "https://ai.nycu.edu.tw/en/professors/"
+  - label: "NYCU 師資陣容 (中文)"
+    url: "https://ai.nycu.edu.tw/%e5%b8%ab%e8%b3%87%e9%99%a3%e5%ae%b9/"
+
+metrics:
+  - value: "91"
+    label: "SCI / SSCI Journal Papers"
+    period: "2007–2026 (CV listed)"
+  - value: "16"
+    label: "NSTC Recommended Journals"
+    period: "2021–2026 (Intelligent Computing)"
+  - value: "25"
+    label: "Invention Patents"
+    period: "6 U.S. & 19 Taiwan (2015–2026)"
+  - value: "7 Consecutive Years"
+    label: "World's Top 2% Scientists"
+    period: "2020–2026 (Lifetime & Annual)"

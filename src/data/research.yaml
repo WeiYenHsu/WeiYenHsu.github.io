@@ -1,0 +1,111 @@
+pillars:
+  - id: "image-restoration"
+    tag: "image-restoration"
+    title: "Image Restoration & Enhancement"
+    title_zh: "影像復原與增強"
+    summary: "Developing wavelet-aware, structure-preserving, and multi-scale Transformer architectures for single-image super-resolution, blind super-resolution, deraining, dehazing, deblurring, reflection removal, underwater image enhancement, and color constancy under severe degradations."
+    keywords:
+      - "Single-Image & Blind Super-Resolution"
+      - "Single-Image Deraining & Dehazing"
+      - "Image Deblurring & Reflection Removal"
+      - "Underwater Enhancement & Color Constancy"
+      - "Wavelet & Lattice Transformer Architectures"
+    representative_venues:
+      - "IEEE TPAMI"
+      - "IEEE TNNLS"
+      - "ACM TOMM"
+      - "ACM TIST"
+      - "Pattern Recognition"
+      - "IEEE TIM"
+      - "IEEE JOE"
+      - "Optics Express"
+    highlights:
+      - "Wavelet approximation-aware and structure-detail-aware dual-branch decomposition separating low-frequency structural integrity from high-frequency texture fidelity."
+      - "Multi-scale and multi-layer lattice Transformers addressing underwater color attenuation, non-uniform rain streaks, and real-world motion blur."
+      - "Remote sensing super-resolution achieving arbitrary high-magnification reconstruction (NYCU 2025 Q4 Featured Paper, 陽明交大 114 年第四季特色論文)."
+
+  - id: "visual-recognition"
+    tag: "visual-recognition"
+    title: "Visual Detection & Affective Computing"
+    title_zh: "視覺檢測與情感運算"
+    summary: "Designing downstream vision systems resilient to adverse weather, large head rotations, and occlusion, covering pedestrian/object detection, visible-light eye center localization, facial expression recognition, driver emotion analysis, and high-detail text-to-image synthesis."
+    keywords:
+      - "Pedestrian & Object Detection"
+      - "Visible-Light Eye Center Localization"
+      - "Driver Emotion & Facial Expression Recognition"
+      - "High-Detail Text-to-Image Generation"
+      - "Structure-Enhanced Pre-Restoration"
+    representative_venues:
+      - "IEEE TIP"
+      - "IEEE T-ITS"
+      - "IEEE THMS"
+      - "IEEE TCE"
+      - "ACM TOMM"
+      - "Information Sciences"
+      - "Pattern Recognition"
+    highlights:
+      - "World's first visible-light eye center localization framework operating without requiring iris-pupil separation (IEEE TIP, 2021)."
+      - "Ratio-and-scale-aware detection framework adaptable across YOLO architectures for small and partially occluded pedestrians (IEEE TIP, 2021)."
+      - "Joint blind super-resolution and cross-attribute affective perception for driver emotion recognition in intelligent transportation scenarios (IEEE THMS, 2026; IEEE T-ITS, 2025)."
+
+  - id: "bci-biomedical"
+    tag: "bci-biomedical"
+    title: "Brain-Computer Interface & Biomedical AI"
+    title_zh: "腦機介面與生醫人工智慧"
+    summary: "Advancing single-trial motor imagery EEG decoding via wavelet-fractal features, attention correlations, and neuro-fuzzy models, alongside clinical decision support systems integrating medical imaging and clinical risk factors."
+    keywords:
+      - "Motor Imagery EEG & Brain-Computer Interface"
+      - "Wavelet-Fractal & Attention Neural Decoding"
+      - "Cardiac Ultrasound & CT/X-Ray Analysis"
+      - "Clinical Decision Support Systems"
+      - "Telemedicine & Low-Cost Eye Tracking"
+    representative_venues:
+      - "IEEE TNSRE"
+      - "IEEE Access"
+      - "Decision Support Systems"
+      - "Expert Systems with Applications"
+      - "Computers in Biology and Medicine"
+      - "Telematics and Informatics"
+    highlights:
+      - "Channel-temporal-spectral attention correlation networks for robust single-trial motor imagery EEG classification (IEEE TNSRE, 2023)."
+      - "Long-running NSTC-funded clinical decision support series (國科會計畫) combining medical imaging (cardiac ultrasound, hip X-ray, VCUG, mammography) with clinical factors."
+      - "Interdisciplinary collaborations with hospital physicians and biomedical researchers across cardiology, orthopedics, urology, and radiology."
+
+series_chain:
+  intro: "Our recent flagship works form a connected problem-solving progression: each architecture addresses a concrete barrier encountered in real-world visual perception under adverse conditions."
+  steps:
+    - step: 1
+      problem: "Visible-Light Eye Center Localization"
+      paper: "A Novel Eye Center Localization Method for Head Poses with Large Rotations"
+      venue: "IEEE TIP"
+      year: 2021
+      cite_key: "hsu2021tip_eye"
+      summary: "Introduced direct visible-light eye center localization under large head rotations without iris-pupil segmentation."
+    - step: 2
+      problem: "Ratio-and-Scale-Aware Pedestrian Detection"
+      paper: "Ratio-and-Scale-Aware YOLO for Pedestrian Detection"
+      venue: "IEEE TIP"
+      year: 2021
+      cite_key: "hsu2021tip_yolo"
+      summary: "Proposed a general ratio-and-scale-aware detection module adaptable across YOLO backbones for varying pedestrian scales."
+    - step: 3
+      problem: "Single-Image Deraining"
+      paper: "Wavelet Approximation-Aware Residual Network for Single Image Deraining"
+      venue: "IEEE TPAMI"
+      year: 2023
+      cite_key: "hsu2023tpami_derain"
+      summary: "Overcame rain-induced visual degradation upstream of detection through wavelet approximation-aware residual modeling."
+    - step: 4
+      problem: "Single-Image Super-Resolution"
+      paper: "Wavelet Pyramid Recurrent Structure-Preserving Attention Network for Single Image Super-Resolution"
+      venue: "IEEE TNNLS"
+      year: 2024
+      cite_key: "hsu2024tnnls_sr"
+      summary: "Restored fine structural and high-frequency details from low-resolution observations using wavelet pyramid recurrent attention."
+    - step: 5
+      problem: "Remote Sensing Super-Resolution"
+      paper: "Progressive Structure Preservation and Detail Refinement for Remote Sensing Single-Image Super-Resolution"
+      venue: "IEEE TNNLS"
+      year: 2025
+      cite_key: "hsu2025tnnls_rssr"
+      summary: "Extended progressive structure preservation and detail refinement to remote sensing imagery (NYCU 2025 Q4 Featured Paper, 陽明交大 114 年第四季特色論文)."
