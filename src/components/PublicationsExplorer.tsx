@@ -498,7 +498,15 @@ export default function PublicationsExplorer({ publications, books, patents }: P
                 {pub.pages && `, pp. ${pub.pages}`}
                 {pub.address && `, ${pub.address}`}
                 {pub.month ? `, ${pub.month} ${pub.year}` : `, ${pub.year}`}
-                {pub.note && !pub.note.startsWith('NSTC') ? ` (${pub.note})` : ''}.
+                {(() => {
+                  // NSTC / NYCU / Invited notes already appear as badges; show only the rest (e.g. article number).
+                  const extra = (pub.note ?? '')
+                    .split(';')
+                    .map((part) => part.trim())
+                    .filter((part) => part && !/^NSTC|NYCU|invited/i.test(part))
+                    .join('; ');
+                  return extra ? ` (${extra})` : '';
+                })()}.
               </p>
 
               <div class="flex flex-wrap items-center gap-2">

@@ -39,7 +39,7 @@ const grants = loadGrants();
         {service.honors.map((h) => (
           <article class="academic-card">
             <span class="badge-status badge-warning mb-2">{h.year}</span>
-            <h3 class="text-base font-bold mb-1">{h.title}</h3>
+            <h3 class="text-base font-bold mb-1 break-keep">{h.title}</h3>
             <p class="text-sm" style="color: var(--color-text-muted);">
               {h.detail}
             </p>
@@ -87,7 +87,7 @@ const grants = loadGrants();
                 {grant.title_zh}
               </p>
             )}
-            <p class="text-xs font-semibold" style="color: var(--color-text-muted);">
+            <p class="text-xs font-semibold break-keep" style="color: var(--color-text-muted);">
               {grant.agency}
             </p>
           </article>

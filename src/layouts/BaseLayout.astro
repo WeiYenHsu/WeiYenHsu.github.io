@@ -129,10 +129,11 @@ const personJsonLd = {
           </span>
           <span class="flex flex-col leading-tight min-w-0">
             <span class="font-black text-sm sm:text-base tracking-tight truncate" style="color: var(--color-heading);">
-              {site.lab_name}
+              <span class="hidden sm:inline">{site.lab_name}</span>
+              <span class="sm:hidden">{site.lab_name_zh}</span>
             </span>
             <span class="text-xs font-medium truncate" style="color: var(--color-text-muted);">
-              {site.lab_name_zh} · {site.pi.name} ({site.pi.name_zh})
+              <span class="hidden sm:inline">{site.lab_name_zh} · </span>{site.pi.name} ({site.pi.name_zh})
             </span>
           </span>
         </a>

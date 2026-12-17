@@ -19,7 +19,7 @@ const pillarIcons = ['layers', 'eye', 'brain'] as const;
     <div class="container-page grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
       <div class="lg:col-span-8 order-2 lg:order-1 space-y-5">
         <p class="text-xs sm:text-sm font-bold uppercase tracking-wider" style="color: var(--color-accent);">
-          {site.lab_name} ({site.lab_short}) · {site.lab_name_zh}
+          {site.lab_name} ({site.lab_short}) · <span class="whitespace-nowrap">{site.lab_name_zh}</span>
         </p>
 
         <div class="space-y-2">
@@ -210,11 +210,11 @@ const pillarIcons = ['layers', 'eye', 'brain'] as const;
 
   <!-- Connected line of research: one-line summary; full version on /research#progression -->
   <section class="py-8 border-b" style="border-color: var(--color-border);">
-    <div class="container-page flex flex-col md:flex-row md:items-center gap-3 md:gap-6">
+    <div class="container-page flex flex-col lg:flex-row lg:items-center gap-3 lg:gap-6">
       <p class="text-xs font-bold uppercase tracking-wider shrink-0" style="color: var(--color-accent);">
         Connected Line of Research (2021–2025)
       </p>
-      <p class="text-sm flex-1" style="color: var(--color-text);">
+      <p class="text-sm flex-1 min-w-0" style="color: var(--color-text);">
         {research.series_chain.steps.map((item, i) => (
           <>
             {i > 0 && <span class="px-1.5" style="color: var(--color-text-muted);">→</span>}
@@ -314,7 +314,7 @@ const pillarIcons = ['layers', 'eye', 'brain'] as const;
         style="background-color: var(--color-surface);"
       >
         <div class="space-y-2 max-w-2xl">
-          <h2>Join Vision and Intelligent Learning Lab (實驗室招生)</h2>
+          <h2>Join Vision and Intelligent Learning Lab <span class="whitespace-nowrap">(實驗室招生)</span></h2>
           <p class="text-sm sm:text-base" style="color: var(--color-text);">
             We welcome motivated Ph.D. students, M.S. students, and industry-program M.S. students (產碩生) at NYCU College of Artificial Intelligence (Tainan Campus, 陽明交大台南校區). Recruiting details are provided in Traditional Chinese (招生說明以中文提供).
           </p>
