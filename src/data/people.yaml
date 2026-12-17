@@ -92,9 +92,12 @@ join_programs:
     body_zh: "指導方式與一般碩相同，研究題目較偏向業界應用。"
 
 # Anonymous examples: full-time M.S. graduates (journal → first position).
+# Two separate TNNLS graduates both joined TSMC (Prof. Hsu, 2026-12-17).
 alumni_highlights:
   - publication: "IEEE TPAMI"
     placement: "Google"
+  - publication: "IEEE TNNLS"
+    placement: "TSMC (台積電)"
   - publication: "IEEE TNNLS"
     placement: "TSMC (台積電)"
   - publication: "IEEE TNSRE"
