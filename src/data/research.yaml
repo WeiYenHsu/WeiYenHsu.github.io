@@ -3,6 +3,7 @@ pillars:
     tag: "image-restoration"
     title: "Image Restoration & Enhancement"
     title_zh: "影像復原與增強"
+    teaser: "Wavelet-aware, structure-preserving networks that restore images degraded by rain, haze, blur, low resolution, and underwater conditions."
     summary: "Developing wavelet-aware, structure-preserving, and multi-scale Transformer architectures for single-image super-resolution, blind super-resolution, deraining, dehazing, deblurring, reflection removal, underwater image enhancement, and color constancy under severe degradations."
     keywords:
       - "Single-Image & Blind Super-Resolution"
@@ -28,6 +29,7 @@ pillars:
     tag: "visual-recognition"
     title: "Visual Detection & Affective Computing"
     title_zh: "視覺檢測與情感運算"
+    teaser: "Robust detection and recognition under adverse weather, large head rotations, and occlusion, from pedestrians to facial expressions and driver emotion."
     summary: "Designing downstream vision systems resilient to adverse weather, large head rotations, and occlusion, covering pedestrian/object detection, visible-light eye center localization, facial expression recognition, driver emotion analysis, and high-detail text-to-image synthesis."
     keywords:
       - "Pedestrian & Object Detection"
@@ -52,6 +54,7 @@ pillars:
     tag: "bci-biomedical"
     title: "Brain-Computer Interface & Biomedical AI"
     title_zh: "腦機介面與生醫人工智慧"
+    teaser: "Single-trial motor imagery EEG decoding and clinical decision support that combines medical imaging with clinical risk factors."
     summary: "Advancing single-trial motor imagery EEG decoding via wavelet-fractal features, attention correlations, and neuro-fuzzy models, alongside clinical decision support systems integrating medical imaging and clinical risk factors."
     keywords:
       - "Motor Imagery EEG & Brain-Computer Interface"
