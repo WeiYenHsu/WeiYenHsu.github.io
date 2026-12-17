@@ -121,11 +121,19 @@ export interface PeopleData {
     undergrad: { name: string; year?: string; topic?: string }[];
   };
   alumni_summary: string;
+  alumni_summary_zh?: string;
+  alumni_programs: {
+    title: string;
+    title_zh: string;
+    tagline: string;
+    body: string;
+    body_zh: string;
+  }[];
   alumni_highlights: {
-    name: string;
-    degree: string;
     publication: string;
     placement: string;
+    note?: string;
+    note_zh?: string;
   }[];
   alumni_employers: string[];
   student_competitions: {

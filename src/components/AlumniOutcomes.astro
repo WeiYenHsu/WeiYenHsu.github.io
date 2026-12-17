@@ -1,0 +1,88 @@
+---
+/**
+ * Alumni outcomes block shared by /people and /join.
+ * No student names are shown (Prof. Hsu, 2026-12-17).
+ * primary="en": English first, Chinese below (People page).
+ * primary="zh": Chinese first, English below (Join page, for Taiwanese applicants).
+ */
+import type { PeopleData } from '../lib/data';
+
+interface Props {
+  people: PeopleData;
+  primary?: 'en' | 'zh';
+  headingLevel?: 'h2' | 'h3';
+}
+
+const { people, primary = 'en', headingLevel = 'h2' } = Astro.props;
+const zhFirst = primary === 'zh';
+const Heading = headingLevel;
+const summaryMain = zhFirst ? people.alumni_summary_zh ?? people.alumni_summary : people.alumni_summary;
+const summarySub = zhFirst ? people.alumni_summary : people.alumni_summary_zh;
+---
+
+<div class="space-y-8">
+  <div class="space-y-2">
+    <Heading>{zhFirst ? '畢業生去向 / Alumni Outcomes' : 'Alumni Outcomes & Talent Cultivation'}</Heading>
+    <div class="section-rule" />
+    <p class="measure-prose text-base pt-1" style="color: var(--color-text);">{summaryMain}</p>
+    {summarySub && (
+      <p class="measure-prose text-sm" style="color: var(--color-text-muted);">{summarySub}</p>
+    )}
+  </div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+    {people.alumni_programs.map((prog) => (
+      <article class="academic-card space-y-3" style="border-top: 3px solid var(--color-accent);">
+        <div class="space-y-1">
+          <h3 class="text-lg font-bold">
+            {zhFirst ? `${prog.title_zh} / ${prog.title}` : `${prog.title} (${prog.title_zh})`}
+          </h3>
+          <p class="text-xs font-bold uppercase tracking-wider" style="color: var(--color-accent);">
+            {prog.tagline}
+          </p>
+        </div>
+        <p class="text-sm leading-relaxed" style="color: var(--color-text);">
+          {zhFirst ? prog.body_zh : prog.body}
+        </p>
+        <p class="text-sm leading-relaxed" style="color: var(--color-text-muted);">
+          {zhFirst ? prog.body : prog.body_zh}
+        </p>
+      </article>
+    ))}
+  </div>
+
+  <div class="space-y-3">
+    <p class="text-xs font-bold uppercase tracking-wider" style="color: var(--color-text-muted);">
+      {zhFirst ? '畢業生任職企業 / Where our graduates work' : 'Where our graduates work (畢業生任職企業)'}
+    </p>
+    <div class="flex flex-wrap gap-2">
+      {people.alumni_employers.map((emp) => (
+        <span
+          class="text-xs font-bold px-3.5 py-1.5 rounded-full border"
+          style="background-color: var(--color-surface); border-color: var(--color-border); color: var(--color-heading);"
+        >
+          {emp}
+        </span>
+      ))}
+    </div>
+  </div>
+
+  <div class="space-y-3">
+    <p class="text-xs font-bold uppercase tracking-wider" style="color: var(--color-text-muted);">
+      {zhFirst
+        ? '一般碩畢業生案例：在學期間論文 → 畢業後職位'
+        : 'Full-time M.S. graduates: journal paper during studies → first position'}
+    </p>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+      {people.alumni_highlights.map((alum) => (
+        <article class="academic-card space-y-1.5">
+          <span class="badge-status badge-info">M.S. · {alum.publication}</span>
+          <p class="text-[15px] leading-snug font-bold pt-1 whitespace-nowrap" style="color: var(--color-heading);">→ {alum.placement}</p>
+          {(zhFirst ? alum.note_zh ?? alum.note : alum.note) && (
+            <p class="text-xs" style="color: var(--color-text-muted);">{zhFirst ? alum.note_zh ?? alum.note : alum.note}</p>
+          )}
+        </article>
+      ))}
+    </div>
+  </div>
+</div>

@@ -1,6 +1,7 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import LucideIcon from '../components/LucideIcon.astro';
+import AlumniOutcomes from '../components/AlumniOutcomes.astro';
 import { loadPeople, loadSiteData } from '../lib/data';
 
 const site = loadSiteData();
@@ -210,41 +211,7 @@ const hasCurrentMembers =
   <!-- Alumni & Talent Cultivation -->
   <section class="py-14">
     <div class="container-page space-y-8">
-      <div class="space-y-2">
-        <h2>Alumni Outcomes &amp; Talent Cultivation</h2>
-        <div class="section-rule" />
-        <p class="measure-prose text-base pt-1" style="color: var(--color-text);">
-          {people.alumni_summary}
-        </p>
-      </div>
-
-      <div class="flex flex-wrap gap-2">
-        {people.alumni_employers.map((emp) => (
-          <span
-            class="text-xs font-bold px-3.5 py-1.5 rounded-full border"
-            style="background-color: var(--color-surface); border-color: var(--color-border); color: var(--color-heading);"
-          >
-            {emp}
-          </span>
-        ))}
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        {people.alumni_highlights.map((alum) => (
-          <article class="academic-card space-y-2">
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="text-base font-bold">{alum.name}</h3>
-              <span class="badge-status badge-info">{alum.degree}</span>
-            </div>
-            <p class="text-sm" style="color: var(--color-text-muted);">
-              {alum.publication}
-            </p>
-            <p class="text-sm font-bold pt-1" style="color: var(--color-accent);">
-              Placement: {alum.placement}
-            </p>
-          </article>
-        ))}
-      </div>
+      <AlumniOutcomes people={people} primary="en" />
 
       <!-- Student Competition Advising -->
       <div class="space-y-4 pt-4">

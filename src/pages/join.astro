@@ -1,9 +1,11 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import JoinBilingual from '../components/JoinBilingual';
-import { loadJoinHtml, loadSiteData } from '../lib/data';
+import AlumniOutcomes from '../components/AlumniOutcomes.astro';
+import { loadJoinHtml, loadPeople, loadSiteData } from '../lib/data';
 
 const site = loadSiteData();
+const people = loadPeople();
 const { enHtml, zhHtml } = loadJoinHtml();
 ---
 
@@ -22,6 +24,12 @@ const { enHtml, zhHtml } = loadJoinHtml();
       <p class="measure-prose text-base" style="color: var(--color-text);">
         Recruiting Ph.D. students, M.S. students, and undergraduate researchers at NYCU College of Artificial Intelligence (Tainan Campus). Switch freely between Traditional Chinese and English below.
       </p>
+    </div>
+  </section>
+
+  <section class="py-12 border-b" style="border-color: var(--color-border);">
+    <div class="container-page">
+      <AlumniOutcomes people={people} primary="zh" />
     </div>
   </section>
 
