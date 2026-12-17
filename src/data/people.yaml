@@ -68,17 +68,28 @@ alumni_summary: "Prof. Hsu has supervised or co-supervised 103 graduate theses a
 alumni_summary_zh: "許巍嚴教授在中正大學指導（含共同指導）103 篇學位論文（2013–2026）：一般碩士班 67 篇、碩士在職專班 33 篇、博士論文 3 篇。"
 
 # No student names on the public site (2026-12-17). Wording per Prof. Hsu.
-alumni_programs:
-  - title: "Full-time M.S. Program"
-    title_zh: "一般碩士班"
-    tagline: "Students join with no prior industry experience"
-    body: "Many co-author papers in leading SCI/SSCI journals (IEEE TPAMI, TNNLS, TIP, TNSRE) and invention patents during their studies; over the past five years, lab students have contributed to 34 such papers and 15 patents. Nearly all graduates go on to R&D and engineering positions at Hsinchu Science Park companies and multinational firms."
-    body_zh: "入學時沒有業界經驗；在學期間多人發表 IEEE TPAMI、TNNLS、TIP 等頂尖期刊論文並取得發明專利，畢業後幾乎全數進入竹科與外商擔任研發工程師。"
-  - title: "In-service M.S. Program"
-    title_zh: "碩士在職專班"
-    tagline: "Working professionals"
-    body: "Students bring problems from their own workplaces, such as steel and package defect inspection, medical imaging, and smart agriculture, and solve them with deep learning in their theses. Many who changed jobs after graduating moved into AI and engineering roles at companies in the Hsinchu and Southern Taiwan Science Parks."
-    body_zh: "在職學生把工作上的問題帶進論文，用深度學習解決，例如瑕疵檢測、醫學影像、智慧農業。畢業後換工作的學長姐，多數轉到新竹、台南科學園區的 AI 與工程職位。"
+# Track record from National Chung Cheng University (CCU) full-time M.S. students; the site's readers are incoming NYCU students.
+alumni_track_record:
+  title: "Track Record: Full-time M.S. Students at National Chung Cheng University (2013–2025)"
+  title_zh: "指導紀錄：中正大學資管所一般碩士班（2013–2025）"
+  tagline: "Students joined with no prior industry experience"
+  body: "Many co-authored papers in leading SCI/SSCI journals (IEEE TPAMI, TNNLS, TIP, TNSRE) and invention patents during their studies; over the past five years, lab students have contributed to 34 such papers and 15 patents. Nearly all graduates went on to R&D and engineering positions at Hsinchu Science Park companies and multinational firms. Since August 2025, Prof. Hsu continues the same mentoring approach at NYCU."
+  body_zh: "學生入學時沒有業界經驗；在學期間多人發表 IEEE TPAMI、TNNLS、TIP 等頂尖期刊論文並取得發明專利，畢業後幾乎全數進入竹科與外商擔任研發工程師。2025 年 8 月起，許巍嚴教授在陽明交大延續同樣的指導方式。"
+
+# Programs recruited at NYCU (Join page). Prof. Hsu: industry-program students are mentored the same way as M.S. students, with more industry-oriented topics.
+join_programs:
+  - title: "Ph.D. Students"
+    title_zh: "博士生"
+    body: "Work with Prof. Hsu on a long-term research direction in computer vision, deep learning, or biomedical AI, aiming at leading SCI/SSCI journals."
+    body_zh: "與老師共同規劃長期研究方向（電腦視覺、深度學習、生醫 AI），以頂尖 SCI/SSCI 期刊論文為目標。"
+  - title: "M.S. Students"
+    title_zh: "碩士生（一般碩）"
+    body: "Hands-on guidance from problem formulation and experiment design to journal papers and patent filings."
+    body_zh: "從選題、實驗設計到期刊論文與專利撰寫，老師全程親自指導。"
+  - title: "Industry-Program M.S. Students"
+    title_zh: "產碩生"
+    body: "Mentored the same way as M.S. students, with thesis topics more oriented toward industrial applications."
+    body_zh: "指導方式與一般碩相同，研究題目較偏向業界應用。"
 
 # Anonymous examples: full-time M.S. graduates (journal → first position).
 alumni_highlights:
