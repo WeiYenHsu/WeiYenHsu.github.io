@@ -12,9 +12,11 @@ interface Props {
   people: PeopleData;
   primary?: 'en' | 'zh';
   headingLevel?: 'h2' | 'h3';
+  /** Anonymous journal → position cards. Off on /people (Prof. Hsu, 2026-12-17). */
+  showExamples?: boolean;
 }
 
-const { people, primary = 'en', headingLevel = 'h2' } = Astro.props;
+const { people, primary = 'en', headingLevel = 'h2', showExamples = true } = Astro.props;
 const zhFirst = primary === 'zh';
 const Heading = headingLevel;
 const summaryMain = zhFirst ? people.alumni_summary_zh ?? people.alumni_summary : people.alumni_summary;
@@ -49,7 +51,7 @@ const track = people.alumni_track_record;
 
   <div class="space-y-3">
     <p class="text-xs font-bold uppercase tracking-wider" style="color: var(--color-text-muted);">
-      {zhFirst ? '畢業生任職企業 / Where our graduates work' : 'Where our graduates work (畢業生任職企業)'}
+      {zhFirst ? '部分畢業生任職企業 / Selected employers of our graduates' : 'Selected employers of our graduates (部分畢業生任職企業)'}
     </p>
     <div class="flex flex-wrap gap-2">
       {people.alumni_employers.map((emp) => (
@@ -60,9 +62,13 @@ const track = people.alumni_track_record;
           {emp}
         </span>
       ))}
+      <span class="text-xs font-bold px-3.5 py-1.5" style="color: var(--color-text-muted);">
+        {zhFirst ? '等 / and more' : 'and more (等)'}
+      </span>
     </div>
   </div>
 
+  {showExamples && (
   <div class="space-y-3">
     <p class="text-xs font-bold uppercase tracking-wider" style="color: var(--color-text-muted);">
       {zhFirst
@@ -81,4 +87,5 @@ const track = people.alumni_track_record;
       ))}
     </div>
   </div>
+  )}
 </div>
